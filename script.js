@@ -86,22 +86,51 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const guideData = {
         mahasiswa: {
-            // Sesuaikan nama file gambar di bawah dengan isi folder SourceImage/
             images: [
                 {
-                    src: "SourceImage/kelas_mhs.png",
-                    alt: "Tampilan layar Kelas Mahasiswa di PraktiKu",
-                    caption: "Daftar Kelas"
+                    src: "SourceImage/beranda.jpg",
+                    alt: "Layar Beranda Mahasiswa di PraktiKu",
+                    caption: "1. Beranda Mahasiswa"
                 },
                 {
-                    src: "SourceImage/beranda.png",
-                    alt: "Tampilan Beranda Mahasiswa di PraktiKu",
-                    caption: "Beranda"
+                    src: "SourceImage/kelas_mhs.jpg",
+                    alt: "Daftar Kelas Mahasiswa di PraktiKu",
+                    caption: "2. Daftar Kelas"
                 },
                 {
-                    src: "SourceImage/profil.png",
-                    alt: "Tampilan Profil Pengguna di PraktiKu",
-                    caption: "Profil Pengguna"
+                    src: "SourceImage/modul_kelas_mhs.jpg",
+                    alt: "Daftar Modul Praktikum dan Rubrik",
+                    caption: "3. Modul Praktikum"
+                },
+                {
+                    src: "SourceImage/kumpul_laporan_mhs.jpg",
+                    alt: "Form Kumpul Tautan Laporan",
+                    caption: "4. Kumpul Laporan"
+                },
+                {
+                    src: "SourceImage/sesi_kelas_mhs.jpg",
+                    alt: "Jadwal Sesi dan Status Presensi Mahasiswa",
+                    caption: "5. Sesi & Presensi"
+                },
+                {
+                    src: "SourceImage/laporan_mhs.jpg",
+                    alt: "Status dan Nilai Laporan Praktikum",
+                    caption: "6. Status & Nilai Laporan"
+                },
+                {
+                    src: "SourceImage/pengumuman_mhs.jpg",
+                    alt: "Papan Pengumuman Kelas",
+                    caption: "7. Papan Pengumuman"
+                },
+                {
+                    src: "SourceImage/rekap_mhs.jpg",
+                    alt: "Rekap Nilai Akhir dan Kehadiran Mahasiswa",
+                    caption: "8. Rekap Nilai & Kehadiran"
+                },
+                {
+                    src: "SourceImage/profil_mhs.jpg",
+                    alt: "Profil Pengguna Mahasiswa",
+                    caption: "9. Profil Pengguna"
                 }
             ],
             steps: [
@@ -145,7 +174,6 @@ document.addEventListener("DOMContentLoaded", () => {
             ]
         },
         dosen: {
-            // Tambahkan daftar gambar Dosen di sini dengan format yang sama seperti mahasiswa
             images: [],
             steps: [
                 {
@@ -198,7 +226,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
                 <div id="guide-gallery-wrapper">
                     <div class="d-flex align-items-center justify-content-between mb-2">
-                        <span class="spotify-muted-text small fw-semibold">Tampilan Layar Aplikasi</span>
+                        <span class="spotify-muted-text small fw-semibold">Tampilan Layar Aplikasi (${data.images.length} layar)</span>
                         <span class="spotify-muted-text small"><i class="bi bi-arrow-left-right me-1"></i>Geser ke samping</span>
                     </div>
                     <div class="screenshot-scroll-track">
