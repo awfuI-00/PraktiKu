@@ -60,7 +60,7 @@ section {
 }
 
 .text-white-75 {
-    color: rgba(255, 255, 255, 0.82) !important;
+    color: rgba(255, 255, 255, 0.85) !important;
 }
 
 .spotify-heading {
@@ -245,8 +245,23 @@ section {
     transition: background-color 0.25s ease;
 }
 
+.spotify-mobile-shell {
+    border-radius: 1.25rem;
+}
+
 .spotify-hero-gradient {
-    background: linear-gradient(180deg, #167a72 0%, #0f5c56 48%, var(--hero-end) 100%);
+    background: linear-gradient(180deg, #167a72 0%, #0f5c56 52%, var(--hero-end) 100%);
+}
+
+.hero-main-title {
+    font-size: clamp(2.15rem, 6vw, 3.4rem);
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+}
+
+.hero-main-desc {
+    font-size: 0.98rem;
+    line-height: 1.6;
 }
 
 .spotify-cover-art {
@@ -315,8 +330,8 @@ section {
 }
 
 .spotify-icon-tile {
-    width: 48px;
-    height: 48px;
+    width: 44px;
+    height: 44px;
     background-color: var(--accent-soft-bg);
     color: var(--forest-accent);
     display: inline-flex;
@@ -422,15 +437,27 @@ section {
     }
 }
 
+/* Optimasi Layar Mobile (< 576px) */
 @media (max-width: 575.98px) {
+    .spotify-mobile-shell {
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        border-top: none;
+    }
+
     .spotify-cover-art {
-        width: 108px;
-        height: 108px;
+        width: 96px;
+        height: 96px;
     }
 
     .spotify-cover-art svg {
-        width: 88px;
-        height: 88px;
+        width: 78px;
+        height: 78px;
+    }
+
+    .hero-main-desc {
+        font-size: 0.9rem;
     }
 
     .guide-switcher {
