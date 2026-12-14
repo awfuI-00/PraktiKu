@@ -366,14 +366,23 @@ section {
 }
 
 .guide-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     background-color: var(--bg-card);
     border: 1px solid var(--border-subtle);
 }
 
 .guide-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0.5rem 1.15rem;
     color: var(--text-secondary);
     border: none;
     font-size: 0.88rem;
+    white-space: nowrap;
     transition: all 0.2s ease;
 }
 
@@ -422,5 +431,22 @@ section {
     .spotify-cover-art svg {
         width: 88px;
         height: 88px;
+    }
+
+    .guide-switcher {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        width: 100%;
+    }
+
+    .guide-tab {
+        width: 100%;
+        padding: 0.48rem 0.4rem;
+        font-size: 0.76rem;
+        gap: 4px;
+    }
+
+    .guide-tab i {
+        font-size: 0.85rem;
     }
 }
