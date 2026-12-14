@@ -1,35 +1,35 @@
-/* Variabel Tema Default (Dark Mode Ala Spotify) */
+/* Variabel Tema Dark Mode */
 :root,
 [data-bs-theme="dark"] {
     --bg-outer: #000000;
-    --bg-topbar: rgba(0, 0, 0, 0.92);
+    --bg-topbar: #0a0a0a;
     --bg-panel: #121212;
     --bg-drawer: #141414;
     --bg-card: #181818;
-    --hero-end: #121212;
     --text-primary: #ffffff;
     --text-secondary: #a7a7a7;
-    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-subtle: rgba(255, 255, 255, 0.1);
     --hover-overlay: rgba(255, 255, 255, 0.08);
     --forest-primary: #0f5c56;
     --forest-accent: #1db98a;
+    --accent-orange: #f59e0b;
     --accent-soft-bg: rgba(29, 185, 138, 0.14);
 }
 
-/* Variabel Tema Terang (Light Mode Khas PraktiKu Cream) */
+/* Variabel Tema Light Mode */
 [data-bs-theme="light"] {
     --bg-outer: #efeae1;
-    --bg-topbar: rgba(250, 248, 244, 0.94);
+    --bg-topbar: #faf8f4;
     --bg-panel: #faf8f4;
     --bg-drawer: #ffffff;
     --bg-card: #ffffff;
-    --hero-end: #faf8f4;
     --text-primary: #1b2420;
     --text-secondary: #5a6660;
-    --border-subtle: rgba(15, 92, 86, 0.12);
+    --border-subtle: rgba(15, 92, 86, 0.14);
     --hover-overlay: rgba(15, 92, 86, 0.07);
     --forest-primary: #0f5c56;
     --forest-accent: #0f5c56;
+    --accent-orange: #f59e0b;
     --accent-soft-bg: #ddece9;
 }
 
@@ -44,7 +44,6 @@ body.spotify-body {
     color: var(--text-primary);
     padding-top: 64px;
     overflow-x: hidden;
-    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 body.drawer-open {
@@ -60,7 +59,7 @@ section {
 }
 
 .text-white-75 {
-    color: rgba(255, 255, 255, 0.85) !important;
+    color: rgba(255, 255, 255, 0.88) !important;
 }
 
 .spotify-heading {
@@ -73,14 +72,13 @@ section {
 
 .spotify-accent-link {
     color: var(--forest-accent);
-    transition: opacity 0.2s ease;
 }
 
 .spotify-accent-link:hover {
-    opacity: 0.82;
+    text-decoration: underline !important;
 }
 
-/* Top Navbar (Selalu Menempel di Atas Saat Scroll) */
+/* Top Navbar */
 .spotify-topbar {
     position: fixed;
     top: 0;
@@ -88,15 +86,8 @@ section {
     right: 0;
     width: 100%;
     background-color: var(--bg-topbar);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border-subtle);
     z-index: 1060;
-    transition: background-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.spotify-topbar.is-scrolled {
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
 }
 
 .spotify-brand-title {
@@ -124,7 +115,7 @@ section {
     height: 2.2px;
     background-color: var(--text-primary);
     border-radius: 2px;
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, background-color 0.25s ease;
+    transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .spotify-hamburger-btn.is-active .hamburger-line:nth-child(1) {
@@ -139,16 +130,15 @@ section {
     transform: translateY(-7.2px) rotate(-45deg);
 }
 
-/* Backdrop & Side Fragment Drawer */
+/* Backdrop & Side Drawer */
 .spotify-backdrop {
     position: fixed;
     inset: 0;
-    background-color: rgba(0, 0, 0, 0.55);
-    backdrop-filter: blur(3px);
+    background-color: rgba(0, 0, 0, 0.6);
     z-index: 1045;
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.28s ease, visibility 0.28s ease;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
 }
 
 .spotify-backdrop.is-open {
@@ -165,11 +155,10 @@ section {
     max-width: 78vw;
     background-color: var(--bg-drawer);
     border-left: 1px solid var(--border-subtle);
-    box-shadow: -12px 0 32px rgba(0, 0, 0, 0.28);
     z-index: 1050;
     transform: translateX(100%);
     visibility: hidden;
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.3s, background-color 0.25s ease;
+    transition: transform 0.24s ease, visibility 0.24s ease;
 }
 
 .spotify-drawer.is-open {
@@ -177,32 +166,18 @@ section {
     visibility: visible;
 }
 
-.spotify-drawer-item {
-    opacity: 0;
-    transform: translateX(14px);
-    transition: opacity 0.26s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-    transition-delay: calc(var(--item-index) * 0.05s);
-}
-
-.spotify-drawer.is-open .spotify-drawer-item {
-    opacity: 1;
-    transform: translateX(0);
-}
-
 .spotify-drawer-link {
     padding: 0.7rem 0.85rem;
     border-radius: 10px;
-    font-size: 1.02rem;
+    font-size: 1rem;
     font-weight: 700;
     color: var(--text-primary);
     text-decoration: none;
-    transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
 }
 
 .spotify-drawer-link:hover {
     background-color: var(--hover-overlay);
     color: var(--forest-accent);
-    transform: translateX(4px);
 }
 
 .spotify-drawer-link-accent {
@@ -219,12 +194,11 @@ section {
     border-top: 1px solid var(--border-subtle);
 }
 
-/* Tombol Pengalih Tema Dark / Light */
+/* Tombol Tema Dark / Light */
 .spotify-theme-btn {
     background-color: var(--hover-overlay);
     border: 1px solid var(--border-subtle);
     color: var(--text-primary);
-    transition: background-color 0.2s ease;
 }
 
 .spotify-theme-btn:hover {
@@ -238,23 +212,24 @@ section {
     font-size: 0.7rem;
 }
 
-/* Panel & Hero */
+/* Panel Utama */
 .spotify-panel {
     background-color: var(--bg-panel);
     border: 1px solid var(--border-subtle);
-    transition: background-color 0.25s ease;
 }
 
 .spotify-mobile-shell {
     border-radius: 1.25rem;
 }
 
-.spotify-hero-gradient {
-    background: linear-gradient(180deg, #167a72 0%, #0f5c56 52%, var(--hero-end) 100%);
+/* Hero Teal Solid dengan Batas Bawah Tegas */
+.spotify-hero-solid {
+    background-color: var(--forest-primary);
+    border-bottom: 3px solid var(--accent-orange);
 }
 
 .hero-main-title {
-    font-size: clamp(2.15rem, 6vw, 3.4rem);
+    font-size: clamp(2.15rem, 6vw, 3.2rem);
     letter-spacing: -0.025em;
     line-height: 1.1;
 }
@@ -264,69 +239,36 @@ section {
     line-height: 1.6;
 }
 
-.spotify-cover-art {
-    width: 148px;
-    height: 148px;
-    background-color: var(--forest-primary);
-    animation: floatCover 5s ease-in-out infinite;
+/* Bingkai Screenshot Asli Aplikasi */
+.app-screenshot-frame {
+    width: 100%;
+    max-width: 240px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid var(--border-subtle);
+    background-color: #faf8f4;
 }
 
-@keyframes floatCover {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-6px); }
+.app-screenshot-img {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
-/* Animasi Masuk Hero */
-.anim-hero-icon {
-    animation: heroPopIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.anim-hero-text {
-    animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
-}
-
-@keyframes heroPopIn {
-    from {
-        opacity: 0;
-        transform: scale(0.92) translateY(14px);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-    }
-}
-
-@keyframes heroFadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(18px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Animasi Scroll-Reveal untuk Elemen Halaman */
-.anim-reveal {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    transition-delay: calc(var(--stagger, 0) * 0.07s);
-}
-
-.anim-reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* Kartu Informasi (Non-Interaktif: Tanpa Efek Hover/Klik Tombol) */
+/* Kartu Alur & Kotak Konten Polos */
 .spotify-info-card {
     background-color: var(--bg-card);
     border: 1px solid var(--border-subtle);
-    cursor: default;
-    user-select: text;
-    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.plain-section-box {
+    padding: 1.25rem 1.5rem;
+    border-left: 3px solid var(--forest-primary);
+    background-color: var(--bg-card);
+    border-top: 1px solid var(--border-subtle);
+    border-right: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    border-radius: 0.75rem;
 }
 
 .spotify-icon-tile {
@@ -339,37 +281,37 @@ section {
     justify-content: center;
 }
 
-.anim-reveal.is-visible .spotify-icon-tile {
-    animation: iconPulseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--stagger, 0) * 0.07s + 0.12s) both;
+/* Daftar Tim Sederhana */
+.team-simple-list {
+    padding-left: 1.2rem;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.8;
 }
 
-@keyframes iconPulseIn {
-    0% { transform: scale(0.85); }
-    60% { transform: scale(1.06); }
-    100% { transform: scale(1); }
+.team-simple-list strong {
+    color: var(--text-primary);
 }
 
-/* Tombol Interaktif (Hanya untuk Navigasi, Download & Switcher) */
+/* Tombol Utama & Banner Download */
 .btn-spotify-primary {
-    background-color: #1db98a;
-    border-color: #1db98a;
-    color: #06241b;
-    transition: transform 0.18s ease, background-color 0.18s ease;
+    background-color: var(--accent-orange);
+    border-color: var(--accent-orange);
+    color: #1b1404;
 }
 
 .btn-spotify-primary:hover {
-    background-color: #22d39e;
-    border-color: #22d39e;
-    color: #06241b;
-    transform: scale(1.03);
+    background-color: #fbbf24;
+    border-color: #fbbf24;
+    color: #1b1404;
 }
 
 .spotify-download-banner {
-    background: linear-gradient(135deg, #0f5c56 0%, #0a3d39 100%);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: var(--forest-primary);
+    border: 1px solid var(--border-subtle);
 }
 
-/* Gaya Halaman Panduan (How To Use) */
+/* Gaya Halaman Panduan */
 .bg-forest-pill {
     background-color: var(--accent-soft-bg);
     color: var(--forest-accent);
@@ -398,7 +340,6 @@ section {
     border: none;
     font-size: 0.88rem;
     white-space: nowrap;
-    transition: all 0.2s ease;
 }
 
 .guide-tab:hover {
@@ -406,8 +347,8 @@ section {
 }
 
 .guide-tab.active {
-    background-color: #1db98a !important;
-    color: #06241b !important;
+    background-color: var(--accent-orange) !important;
+    color: #1b1404 !important;
 }
 
 .guide-step-number {
@@ -422,22 +363,31 @@ section {
     justify-content: center;
 }
 
-.guide-card-enter {
-    animation: guideStepFade 0.35s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--stagger, 0) * 0.06s) both;
+/* FAQ Accordion Polos */
+.plain-faq-accordion .accordion-item {
+    background-color: transparent;
+    border-color: var(--border-subtle);
 }
 
-@keyframes guideStepFade {
-    from {
-        opacity: 0;
-        transform: translateY(14px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.plain-faq-accordion .accordion-button {
+    background-color: transparent;
+    color: var(--text-primary);
+    padding-left: 0;
+    padding-right: 0;
+    box-shadow: none;
 }
 
-/* Optimasi Layar Mobile (< 576px) */
+.plain-faq-accordion .accordion-button:not(.collapsed) {
+    color: var(--forest-accent);
+}
+
+.plain-faq-accordion .accordion-body {
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 0;
+}
+
+/* Layar Mobile (< 576px) */
 @media (max-width: 575.98px) {
     .spotify-mobile-shell {
         border-radius: 0;
@@ -446,18 +396,12 @@ section {
         border-top: none;
     }
 
-    .spotify-cover-art {
-        width: 96px;
-        height: 96px;
-    }
-
-    .spotify-cover-art svg {
-        width: 78px;
-        height: 78px;
-    }
-
     .hero-main-desc {
         font-size: 0.9rem;
+    }
+
+    .app-screenshot-frame {
+        max-width: 210px;
     }
 
     .guide-switcher {

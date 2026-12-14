@@ -14,13 +14,12 @@
 </head>
 <body class="spotify-body">
 
-    <!-- Top Navbar Fixed -->
+    <!-- Top Navbar -->
     <header class="spotify-topbar">
         <nav class="container-fluid px-3 px-md-4 d-flex align-items-center justify-content-between position-relative" style="height: 64px;">
             
-            <!-- Kiri: Logo PraktiKu -->
-            <a href="index.html" class="d-inline-flex align-items-center text-decoration-none z-1 nav-close-trigger" aria-label="Kembali ke Beranda">
-                <svg width="34" height="34" viewBox="0 0 108 108" class="rounded-3 shadow-sm" xmlns="http://www.w3.org/2000/svg">
+            <a href="index.html" class="d-inline-flex align-items-center text-decoration-none z-1 nav-close-trigger" aria-label="Beranda">
+                <svg width="34" height="34" viewBox="0 0 108 108" class="rounded-3" xmlns="http://www.w3.org/2000/svg">
                     <rect width="108" height="108" fill="#0F5C56"/>
                     <path fill="#176A63" d="M0,36h108v1H0zM0,72h108v1H0zM36,0h1v108h-1zM72,0h1v108h-1z"/>
                     <path fill="#FAF8F4" d="M34,27h40a4,4 0 0 1 4,4v46a4,4 0 0 1 -4,4H34a2,2 0 0 1 -2,-2V29a2,2 0 0 1 2,-2z"/>
@@ -30,12 +29,10 @@
                 </svg>
             </a>
 
-            <!-- Tengah: Nama Aplikasi -->
             <a href="index.html" class="position-absolute top-50 start-50 translate-middle text-decoration-none fw-extrabold fs-5 spotify-brand-title nav-close-trigger">
                 PraktiKu
             </a>
 
-            <!-- Kanan: Tombol Garis 3 / X -->
             <button type="button" id="spotifyMenuToggle" class="spotify-hamburger-btn z-1" aria-label="Buka Menu" aria-expanded="false">
                 <span class="hamburger-line"></span>
                 <span class="hamburger-line"></span>
@@ -45,10 +42,9 @@
         </nav>
     </header>
 
-    <!-- Backdrop Gelap -->
     <div id="spotifyBackdrop" class="spotify-backdrop"></div>
 
-    <!-- Side Fragment Drawer -->
+    <!-- Side Drawer -->
     <aside id="spotifyDrawer" class="spotify-drawer" aria-hidden="true">
         <div class="d-flex flex-column justify-content-between h-100 p-4">
             
@@ -58,20 +54,26 @@
                 </div>
                 <ul class="list-unstyled spotify-drawer-list mb-0">
                     <li class="spotify-drawer-item" style="--item-index: 1;">
-                        <a href="tentang.html" class="spotify-drawer-link nav-close-trigger d-flex align-items-center justify-content-between">
-                            <span>Tentang & SDG 4</span>
-                            <span class="badge bg-danger-subtle text-danger rounded-pill" style="font-size: 0.72rem;">4.3 & 4.4</span>
+                        <a href="index.html" class="spotify-drawer-link nav-close-trigger d-flex align-items-center justify-content-between">
+                            <span>Beranda</span>
+                            <i class="bi bi-house spotify-muted-text fs-6"></i>
                         </a>
                     </li>
                     <li class="spotify-drawer-item" style="--item-index: 2;">
+                        <a href="tentang.html" class="spotify-drawer-link nav-close-trigger d-flex align-items-center justify-content-between">
+                            <span>Tentang & SDG 4</span>
+                            <span class="badge bg-warning-subtle text-warning-emphasis rounded-pill" style="font-size: 0.72rem;">4.3 & 4.4</span>
+                        </a>
+                    </li>
+                    <li class="spotify-drawer-item" style="--item-index: 3;">
                         <a href="panduan.html" class="spotify-drawer-link nav-close-trigger d-flex align-items-center justify-content-between">
                             <span>Cara Penggunaan</span>
                             <i class="bi bi-journal-text spotify-muted-text fs-6"></i>
                         </a>
                     </li>
-                    <li class="spotify-drawer-item" style="--item-index: 3;">
-                        <a href="index.html#fitur" class="spotify-drawer-link nav-close-trigger d-flex align-items-center justify-content-between">
-                            <span>Fitur</span>
+                    <li class="spotify-drawer-item" style="--item-index: 4;">
+                        <a href="index.html#alur" class="spotify-drawer-link nav-close-trigger d-flex align-items-center justify-content-between">
+                            <span>Alur Praktikum</span>
                             <i class="bi bi-chevron-right spotify-muted-text fs-6"></i>
                         </a>
                     </li>
@@ -80,7 +82,7 @@
                 <div class="spotify-drawer-divider my-3"></div>
 
                 <ul class="list-unstyled spotify-drawer-list mb-0">
-                    <li class="spotify-drawer-item" style="--item-index: 4;">
+                    <li class="spotify-drawer-item" style="--item-index: 5;">
                         <a href="index.html#unduh" class="spotify-drawer-link spotify-drawer-link-accent nav-close-trigger d-flex align-items-center justify-content-between">
                             <span>Download</span>
                             <i class="bi bi-download fs-5"></i>
@@ -112,36 +114,24 @@
         </div>
     </aside>
 
-    <!-- Main Container Ala Spotify (Padding Adaptif Mobile vs Desktop) -->
+    <!-- Main Container -->
     <main class="container-fluid px-0 px-sm-2 px-md-3 py-0 py-sm-2">
         <div class="spotify-panel spotify-mobile-shell overflow-hidden">
 
-            <!-- Section 1: Hero Banner (Centered di Mobile, Horizontal di Desktop) -->
-            <section id="beranda" class="spotify-hero-gradient px-3 py-4 p-sm-4 p-md-5">
-                <div class="container-xl py-2 py-md-4">
-                    <div class="row align-items-center text-center text-md-start g-3 g-md-4">
-                        <div class="col-12 col-md-auto anim-hero-icon d-flex justify-content-center">
-                            <div class="spotify-cover-art rounded-4 shadow-lg d-flex align-items-center justify-content-center">
-                                <svg width="120" height="120" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
-                                    <rect width="108" height="108" rx="18" fill="#0F5C56"/>
-                                    <path fill="#176A63" d="M0,36h108v1H0zM0,72h108v1H0zM36,0h1v108h-1zM72,0h1v108h-1z"/>
-                                    <path fill="#FAF8F4" d="M34,27h40a4,4 0 0 1 4,4v46a4,4 0 0 1 -4,4H34a2,2 0 0 1 -2,-2V29a2,2 0 0 1 2,-2z"/>
-                                    <path fill="#DDECE9" d="M32,27h7v54h-7z"/>
-                                    <path fill="#F59E0B" d="M62,27h9v17l-4.5,-3.6L62,44z"/>
-                                    <path fill="#0F5C56" d="M44,39h13a10.5,10.5 0 0 1 0,21h-7v11h-6zM50,45v9h7a4.5,4.5 0 0 0 0,-9z"/>
-                                </svg>
-                            </div>
-                        </div>
-                        <div class="col-12 col-md anim-hero-text">
+            <!-- Hero Teal Solid -->
+            <section id="beranda" class="spotify-hero-solid px-3 py-4 p-sm-4 p-md-5">
+                <div class="container-xl py-2 py-md-3">
+                    <div class="row align-items-center g-4">
+                        <div class="col-12 col-lg-7 text-center text-lg-start">
                             <span class="badge bg-black bg-opacity-25 text-white fw-bold rounded-pill px-3 py-1 mb-2" style="font-size: 0.72rem; letter-spacing: 0.06em;">
-                                LOGBOOK PRAKTIKUM • v1.0
+                                LOGBOOK PRAKTIKUM KAMPUS • v1.0
                             </span>
                             <h1 class="hero-main-title fw-extrabold text-white mb-2">PraktiKu</h1>
-                            <p class="hero-main-desc text-white-75 mx-auto mx-md-0 mb-4" style="max-width: 620px;">
-                                Aplikasi Android terpusat untuk mengelola presensi kode 4 digit, pengumpulan laporan praktikum, rubrik penilaian bobot 100, hingga ekspor rekap nilai Excel otomatis.
+                            <p class="hero-main-desc text-white-75 mx-auto mx-lg-0 mb-4" style="max-width: 560px;">
+                                Aplikasi Android untuk presensi kode 4 digit, pengumpulan tautan laporan, penilaian rubrik bobot 100, dan ekspor rekap nilai Excel.
                             </p>
-                            <div class="d-grid d-sm-flex flex-wrap justify-content-center justify-content-md-start align-items-center gap-2 gap-sm-3">
-                                <a href="#unduh" class="btn btn-spotify-primary btn-lg rounded-pill px-4 fw-bold d-inline-flex align-items-center justify-content-center gap-2 shadow">
+                            <div class="d-grid d-sm-flex flex-wrap justify-content-center justify-content-lg-start align-items-center gap-2 gap-sm-3">
+                                <a href="#unduh" class="btn btn-spotify-primary btn-lg rounded-pill px-4 fw-bold d-inline-flex align-items-center justify-content-center gap-2">
                                     <i class="bi bi-android2 fs-5"></i> Download APK
                                 </a>
                                 <a href="panduan.html" class="btn btn-outline-light btn-lg rounded-pill px-4 fw-semibold d-inline-flex align-items-center justify-content-center">
@@ -149,96 +139,105 @@
                                 </a>
                             </div>
                         </div>
+
+                        <!-- Screenshot Asli Aplikasi di Sisi Kanan Hero -->
+                        <div class="col-12 col-lg-5 d-flex justify-content-center">
+                            <div class="app-screenshot-frame">
+                                <img src="img/ss-beranda.jpg" alt="Tampilan layar Beranda aplikasi Android PraktiKu" class="app-screenshot-img">
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Area Konten Utama -->
+            <!-- Konten Utama -->
             <div class="px-3 py-4 p-sm-4 p-md-5">
                 <div class="container-xl px-0 px-sm-2">
 
-                    <!-- Section 2: Fitur Utama -->
-                    <section id="fitur" class="mb-4 mb-md-5">
-                        <div class="mb-3 anim-reveal">
-                            <h2 class="h4 fw-bold spotify-heading mb-1">Fitur Utama PraktiKu</h2>
-                            <p class="spotify-muted-text small mb-0">Alur praktikum digital untuk Dosen, Asisten, dan Mahasiswa</p>
-                        </div>
-                        <div id="fitur-grid" class="row g-2 g-sm-3"></div>
-                    </section>
-
-                    <!-- Section 3: Satu Akun, Tiga Peran Fleksibel -->
-                    <section id="peran" class="mb-4 mb-md-5">
-                        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-end mb-3 gap-2 anim-reveal">
+                    <!-- Alur Praktikum 4 Langkah -->
+                    <section id="alur" class="mb-4 mb-md-5">
+                        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-end mb-3 gap-2">
                             <div>
-                                <h2 class="h4 fw-bold spotify-heading mb-1">Satu Akun, Tiga Peran Fleksibel</h2>
-                                <p class="spotify-muted-text small mb-0">
-                                    Status asisten ditetapkan per kelas, bukan per akun, sehingga mahasiswa bisa menjadi peserta di satu kelas dan asisten di kelas lain.
-                                </p>
+                                <h2 class="h4 fw-bold spotify-heading mb-1">Alur Praktikum di PraktiKu</h2>
+                                <p class="spotify-muted-text small mb-0">Empat tahap utama dari masuk kelas hingga rekap nilai</p>
                             </div>
                             <a href="tentang.html" class="text-decoration-none small fw-bold spotify-accent-link flex-shrink-0">
                                 Tentang & SDG 4 <i class="bi bi-arrow-right"></i>
                             </a>
                         </div>
+
                         <div class="row g-2 g-sm-3">
-                            <div class="col-lg-4 anim-reveal" style="--stagger: 1;">
+                            <div class="col-sm-6 col-lg-3">
                                 <div class="spotify-info-card rounded-4 p-3 p-sm-4 h-100">
-                                    <div class="d-flex align-items-center gap-3 mb-2 mb-sm-3">
-                                        <div class="spotify-icon-tile rounded-3 flex-shrink-0">
-                                            <i class="bi bi-person-workspace fs-4"></i>
-                                        </div>
-                                        <h5 class="h6 fw-bold spotify-heading mb-0">Dosen (Pengelola Kelas)</h5>
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <span class="guide-step-number rounded-circle">1</span>
+                                        <span class="badge bg-forest-pill rounded-pill">Langkah 1</span>
                                     </div>
+                                    <h3 class="h6 fw-bold spotify-heading mb-2">Gabung kelas</h3>
                                     <p class="spotify-muted-text small mb-0">
-                                        Membuat kelas dengan kode gabung 6 digit, menyusun modul beserta rubrik penilaian bobot 100, menunjuk asisten kelas, dan mengekspor rekap Excel (.xlsx).
+                                        Dosen membuat kelas dan membagikan kode gabung 6 digit. Mahasiswa memasukkan kode tersebut untuk masuk ke kelas.
                                     </p>
                                 </div>
                             </div>
-                            <div class="col-lg-4 anim-reveal" style="--stagger: 2;">
+
+                            <div class="col-sm-6 col-lg-3">
                                 <div class="spotify-info-card rounded-4 p-3 p-sm-4 h-100">
-                                    <div class="d-flex align-items-center gap-3 mb-2 mb-sm-3">
-                                        <div class="spotify-icon-tile rounded-3 flex-shrink-0">
-                                            <i class="bi bi-person-badge fs-4"></i>
-                                        </div>
-                                        <h5 class="h6 fw-bold spotify-heading mb-0">Asisten Praktikum</h5>
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <span class="guide-step-number rounded-circle">2</span>
+                                        <span class="badge bg-forest-pill rounded-pill">Langkah 2</span>
                                     </div>
+                                    <h3 class="h6 fw-bold spotify-heading mb-2">Presensi</h3>
                                     <p class="spotify-muted-text small mb-0">
-                                        Membuka sesi presensi dengan kode 4 digit berbatas waktu, memeriksa tautan laporan mahasiswa, memberi skor per kriteria rubrik, serta meminta revisi laporan.
+                                        Asisten membuka sesi presensi dengan kode 4 digit berbatas waktu. Mahasiswa mengisi kode sebelum sesi berakhir.
                                     </p>
                                 </div>
                             </div>
-                            <div class="col-lg-4 anim-reveal" style="--stagger: 3;">
+
+                            <div class="col-sm-6 col-lg-3">
                                 <div class="spotify-info-card rounded-4 p-3 p-sm-4 h-100">
-                                    <div class="d-flex align-items-center gap-3 mb-2 mb-sm-3">
-                                        <div class="spotify-icon-tile rounded-3 flex-shrink-0">
-                                            <i class="bi bi-people fs-4"></i>
-                                        </div>
-                                        <h5 class="h6 fw-bold spotify-heading mb-0">Mahasiswa (Peserta)</h5>
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <span class="guide-step-number rounded-circle">3</span>
+                                        <span class="badge bg-forest-pill rounded-pill">Langkah 3</span>
                                     </div>
+                                    <h3 class="h6 fw-bold spotify-heading mb-2">Penilaian laporan</h3>
                                     <p class="spotify-muted-text small mb-0">
-                                        Bergabung ke kelas lewat kode 6 digit, mengisi presensi 4 digit saat sesi berlangsung, mengumpulkan tautan laporan, dan memantau rincian nilai secara transparan.
+                                        Mahasiswa mengirim tautan laporan. Asisten memberi skor sesuai kriteria rubrik bobot 100 atau meminta revisi.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-lg-3">
+                                <div class="spotify-info-card rounded-4 p-3 p-sm-4 h-100">
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <span class="guide-step-number rounded-circle">4</span>
+                                        <span class="badge bg-forest-pill rounded-pill">Langkah 4</span>
+                                    </div>
+                                    <h3 class="h6 fw-bold spotify-heading mb-2">Ekspor Excel</h3>
+                                    <p class="spotify-muted-text small mb-0">
+                                        Dosen mengekspor rekap nilai akhir dan persentase kehadiran seluruh peserta kelas ke file Excel (.xlsx).
                                     </p>
                                 </div>
                             </div>
                         </div>
                     </section>
 
-                    <!-- Section 4: Download APK -->
-                    <section id="unduh" class="anim-reveal">
+                    <!-- Download APK -->
+                    <section id="unduh">
                         <div class="spotify-download-banner rounded-4 p-4 p-md-5 d-flex flex-column flex-md-row align-items-stretch align-items-md-center justify-content-between gap-3 gap-md-4">
                             <div>
                                 <span class="badge bg-black bg-opacity-25 text-white rounded-pill px-3 py-1 mb-2">
                                     <i class="bi bi-android2 me-1"></i> Android 11+ (minSdk 30 • targetSdk 34)
                                 </span>
-                                <h3 class="h4 fw-bold text-white mb-1">Unduh PraktiKu v1.0</h3>
+                                <h2 class="h4 fw-bold text-white mb-1">Unduh PraktiKu v1.0</h2>
                                 <p class="text-white-75 small mb-2">
-                                    Instal file APK langsung di perangkat Android untuk mencoba seluruh fitur praktikum.
+                                    Pasang file APK di HP Android untuk mulai menggunakan aplikasi.
                                 </p>
                                 <a href="panduan.html#instalasi" class="text-white small fw-semibold text-decoration-underline">
-                                    <i class="bi bi-question-circle me-1"></i>Lihat panduan cara instalasi APK
+                                    Lihat langkah instalasi APK
                                 </a>
                             </div>
                             <div class="flex-shrink-0">
-                                <a href="https://github.com/awfuI-00/PratiKu/releases/download/v1.0/PraktiKu-v1.0.apk" class="btn btn-spotify-primary btn-lg rounded-pill px-4 fw-bold w-100 w-md-auto d-inline-flex align-items-center justify-content-center gap-2 shadow">
+                                <a href="https://github.com/awfuI-00/PraktiKu/releases/download/v1.0/PraktiKu-v1.0.apk" class="btn btn-spotify-primary btn-lg rounded-pill px-4 fw-bold w-100 w-md-auto d-inline-flex align-items-center justify-content-center gap-2">
                                     <i class="bi bi-download"></i> Download APK (v1.0)
                                 </a>
                             </div>
@@ -252,7 +251,9 @@
     </main>
 
     <footer class="container-fluid px-4 py-3 text-center spotify-muted-text small">
-        &copy; 2026 PraktiKu — Logbook Praktikum Kampus
+        <span>&copy; 2026 PraktiKu — Logbook Praktikum Kampus</span>
+        <span class="mx-2">•</span>
+        <a href="privasi.html" class="spotify-accent-link text-decoration-none fw-semibold">Kebijakan Privasi</a>
     </footer>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
