@@ -1,17 +1,36 @@
-:root {
+/* Variabel Tema Default (Dark Mode Ala Spotify) */
+:root,
+[data-bs-theme="dark"] {
+    --bg-outer: #000000;
+    --bg-topbar: rgba(0, 0, 0, 0.92);
+    --bg-panel: #121212;
+    --bg-drawer: #141414;
+    --bg-card: #181818;
+    --hero-end: #121212;
+    --text-primary: #ffffff;
+    --text-secondary: #a7a7a7;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --hover-overlay: rgba(255, 255, 255, 0.08);
     --forest-primary: #0f5c56;
-    --forest-dark: #0a423e;
-    --forest-subtle: #ddece9;
-    --cream-bg: #faf8f4;
-    --accent-gold: #f59e0b;
-    --text-main: #1b2420;
-    --text-muted: #5a6660;
+    --forest-accent: #1db98a;
+    --accent-soft-bg: rgba(29, 185, 138, 0.14);
 }
 
-body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    color: var(--text-main);
-    overflow-x: hidden;
+/* Variabel Tema Terang (Light Mode Khas PraktiKu Cream) */
+[data-bs-theme="light"] {
+    --bg-outer: #efeae1;
+    --bg-topbar: rgba(250, 248, 244, 0.94);
+    --bg-panel: #faf8f4;
+    --bg-drawer: #ffffff;
+    --bg-card: #ffffff;
+    --hero-end: #faf8f4;
+    --text-primary: #1b2420;
+    --text-secondary: #5a6660;
+    --border-subtle: rgba(15, 92, 86, 0.12);
+    --hover-overlay: rgba(15, 92, 86, 0.07);
+    --forest-primary: #0f5c56;
+    --forest-accent: #0f5c56;
+    --accent-soft-bg: #ddece9;
 }
 
 html {
@@ -19,430 +38,389 @@ html {
     overflow-x: hidden;
 }
 
+body.spotify-body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-outer);
+    color: var(--text-primary);
+    padding-top: 64px;
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body.drawer-open {
+    overflow: hidden;
+}
+
 section {
-    scroll-margin-top: 72px;
+    scroll-margin-top: 76px;
 }
 
 .fw-extrabold {
     font-weight: 800;
 }
 
-.shadow-xs {
-    box-shadow: 0 2px 8px rgba(15, 92, 86, 0.05);
+.text-white-75 {
+    color: rgba(255, 255, 255, 0.82) !important;
 }
 
-.bg-cream {
-    background-color: var(--cream-bg) !important;
+.spotify-heading {
+    color: var(--text-primary);
 }
 
-.bg-cream-nav {
-    background-color: rgba(250, 248, 244, 0.94);
-    backdrop-filter: blur(12px);
+.spotify-muted-text {
+    color: var(--text-secondary);
 }
 
-.bg-dark-forest {
-    background-color: var(--forest-dark) !important;
+.spotify-accent-link {
+    color: var(--forest-accent);
+    transition: opacity 0.2s ease;
 }
 
-.bg-forest-subtle {
-    background-color: var(--forest-subtle) !important;
+.spotify-accent-link:hover {
+    opacity: 0.82;
 }
 
-.bg-forest {
-    background-color: var(--forest-primary) !important;
+/* Top Navbar (Selalu Menempel di Atas Saat Scroll) */
+.spotify-topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background-color: var(--bg-topbar);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-subtle);
+    z-index: 1060;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.bg-gold {
-    background-color: var(--accent-gold) !important;
+.spotify-topbar.is-scrolled {
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
 }
 
-.text-forest {
-    color: var(--forest-primary) !important;
+.spotify-brand-title {
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
 }
 
-.text-dark-forest {
-    color: var(--text-main) !important;
+/* Tombol Garis 3 / X */
+.spotify-hamburger-btn {
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: none;
+    padding: 8px;
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
 }
 
-.text-muted-forest {
-    color: var(--text-muted) !important;
+.hamburger-line {
+    width: 22px;
+    height: 2.2px;
+    background-color: var(--text-primary);
+    border-radius: 2px;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, background-color 0.25s ease;
 }
 
-.eyebrow-label {
-    color: var(--forest-primary);
-    font-size: 0.72rem;
+.spotify-hamburger-btn.is-active .hamburger-line:nth-child(1) {
+    transform: translateY(7.2px) rotate(45deg);
+}
+
+.spotify-hamburger-btn.is-active .hamburger-line:nth-child(2) {
+    opacity: 0;
+}
+
+.spotify-hamburger-btn.is-active .hamburger-line:nth-child(3) {
+    transform: translateY(-7.2px) rotate(-45deg);
+}
+
+/* Backdrop & Side Fragment Drawer */
+.spotify-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(3px);
+    z-index: 1045;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.spotify-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.spotify-drawer {
+    position: fixed;
+    top: 64px;
+    right: 0;
+    bottom: 0;
+    width: 280px;
+    max-width: 78vw;
+    background-color: var(--bg-drawer);
+    border-left: 1px solid var(--border-subtle);
+    box-shadow: -12px 0 32px rgba(0, 0, 0, 0.28);
+    z-index: 1050;
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.3s, background-color 0.25s ease;
+}
+
+.spotify-drawer.is-open {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+.spotify-drawer-item {
+    opacity: 0;
+    transform: translateX(14px);
+    transition: opacity 0.26s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--item-index) * 0.05s);
+}
+
+.spotify-drawer.is-open .spotify-drawer-item {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.spotify-drawer-link {
+    padding: 0.7rem 0.85rem;
+    border-radius: 10px;
+    font-size: 1.02rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
 }
 
-/* Tipografi Hero Responsif */
-.hero-title {
-    font-size: clamp(2rem, 4.5vw, 3.35rem);
+.spotify-drawer-link:hover {
+    background-color: var(--hover-overlay);
+    color: var(--forest-accent);
+    transform: translateX(4px);
 }
 
-.stat-title {
-    font-size: 0.95rem;
-    line-height: 1.2;
+.spotify-drawer-link-accent {
+    color: var(--forest-accent);
+    background-color: var(--accent-soft-bg);
 }
 
-.stat-label {
+.spotify-drawer-divider {
+    height: 1px;
+    background-color: var(--border-subtle);
+}
+
+.spotify-drawer-footer {
+    border-top: 1px solid var(--border-subtle);
+}
+
+/* Tombol Pengalih Tema Dark / Light */
+.spotify-theme-btn {
+    background-color: var(--hover-overlay);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    transition: background-color 0.2s ease;
+}
+
+.spotify-theme-btn:hover {
+    background-color: var(--accent-soft-bg);
+    color: var(--text-primary);
+}
+
+.spotify-theme-badge {
+    background-color: var(--forest-primary);
+    color: #ffffff;
     font-size: 0.7rem;
 }
 
-/* Animasi Scroll Reveal */
-.reveal-up {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+/* Panel & Hero */
+.spotify-panel {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    transition: background-color 0.25s ease;
 }
 
-.reveal-up.is-visible {
+.spotify-hero-gradient {
+    background: linear-gradient(180deg, #167a72 0%, #0f5c56 48%, var(--hero-end) 100%);
+}
+
+.spotify-cover-art {
+    width: 148px;
+    height: 148px;
+    background-color: var(--forest-primary);
+    animation: floatCover 5s ease-in-out infinite;
+}
+
+@keyframes floatCover {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+}
+
+/* Animasi Masuk Hero */
+.anim-hero-icon {
+    animation: heroPopIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-hero-text {
+    animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+@keyframes heroPopIn {
+    from {
+        opacity: 0;
+        transform: scale(0.92) translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes heroFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animasi Scroll-Reveal untuk Elemen Halaman */
+.anim-reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--stagger, 0) * 0.07s);
+}
+
+.anim-reveal.is-visible {
     opacity: 1;
     transform: translateY(0);
 }
 
-/* Hero dengan pola grid tipis */
-.hero-grid-bg {
-    background-color: var(--cream-bg);
-    background-image:
-        linear-gradient(to right, rgba(15, 92, 86, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 92, 86, 0.05) 1px, transparent 1px);
-    background-size: 36px 36px;
+/* Kartu Informasi (Non-Interaktif: Tanpa Efek Hover/Klik Tombol) */
+.spotify-info-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    cursor: default;
+    user-select: text;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
-.highlight-underline {
-    color: var(--forest-primary);
-    position: relative;
-    display: inline-block;
-}
-
-.highlight-underline::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 4px;
-    width: 100%;
-    height: 10px;
-    background-color: rgba(245, 158, 11, 0.32);
-    z-index: -1;
-    border-radius: 4px;
-}
-
-.stat-card {
-    transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.stat-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--forest-primary) !important;
-}
-
-.stat-icon-box {
-    width: 44px;
-    height: 44px;
+.spotify-icon-tile {
+    width: 48px;
+    height: 48px;
+    background-color: var(--accent-soft-bg);
+    color: var(--forest-accent);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.25s ease, background-color 0.25s ease;
 }
 
-.stat-card:hover .stat-icon-box {
-    transform: scale(1.1) rotate(-4deg);
-    background-color: var(--forest-primary) !important;
-    color: #ffffff !important;
+.anim-reveal.is-visible .spotify-icon-tile {
+    animation: iconPulseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--stagger, 0) * 0.07s + 0.12s) both;
 }
 
-.btn-forest {
-    background-color: var(--forest-primary);
-    border-color: var(--forest-primary);
-    color: #ffffff;
+@keyframes iconPulseIn {
+    0% { transform: scale(0.85); }
+    60% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+}
+
+/* Tombol Interaktif (Hanya untuk Navigasi, Download & Switcher) */
+.btn-spotify-primary {
+    background-color: #1db98a;
+    border-color: #1db98a;
+    color: #06241b;
+    transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.btn-spotify-primary:hover {
+    background-color: #22d39e;
+    border-color: #22d39e;
+    color: #06241b;
+    transform: scale(1.03);
+}
+
+.spotify-download-banner {
+    background: linear-gradient(135deg, #0f5c56 0%, #0a3d39 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Gaya Halaman Panduan (How To Use) */
+.bg-forest-pill {
+    background-color: var(--accent-soft-bg);
+    color: var(--forest-accent);
+    font-size: 0.7rem;
+}
+
+.spotify-step-list li {
+    line-height: 1.6;
+}
+
+.guide-switcher {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+}
+
+.guide-tab {
+    color: var(--text-secondary);
+    border: none;
+    font-size: 0.88rem;
     transition: all 0.2s ease;
 }
 
-.btn-forest:hover {
-    background-color: var(--forest-dark);
-    border-color: var(--forest-dark);
-    color: #ffffff;
-    transform: translateY(-2px);
+.guide-tab:hover {
+    color: var(--text-primary);
 }
 
-.btn-outline-forest {
-    border-color: #cbd5d0;
-    color: var(--forest-primary);
-    background-color: #ffffff;
-    transition: all 0.2s ease;
+.guide-tab.active {
+    background-color: #1db98a !important;
+    color: #06241b !important;
 }
 
-.btn-outline-forest:hover {
-    background-color: var(--forest-subtle);
-    border-color: var(--forest-primary);
-    color: var(--forest-dark);
-    transform: translateY(-2px);
+.guide-step-number {
+    width: 32px;
+    height: 32px;
+    background-color: var(--accent-soft-bg);
+    color: var(--forest-accent);
+    font-weight: 800;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
-/* Mockup HP Interaktif */
-.phone-wrapper {
-    max-width: 315px;
-    width: 100%;
+.guide-card-enter {
+    animation: guideStepFade 0.35s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--stagger, 0) * 0.06s) both;
 }
 
-.phone-glow {
-    position: absolute;
-    inset: 15px;
-    background: radial-gradient(circle, rgba(15, 92, 86, 0.28) 0%, transparent 70%);
-    filter: blur(24px);
-    z-index: 0;
-}
-
-.phone-frame {
-    border: 9px solid #1b2420;
-    border-radius: 34px;
-    overflow: hidden;
-    z-index: 1;
-}
-
-.phone-float {
-    animation: phoneFloat 5s ease-in-out infinite;
-}
-
-.phone-float:hover {
-    animation-play-state: paused;
-}
-
-@keyframes phoneFloat {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-8px); }
-}
-
-.phone-notch {
-    width: 86px;
-    height: 13px;
-    background-color: #1b2420;
-    border-bottom-left-radius: 10px;
-    border-bottom-right-radius: 10px;
-}
-
-.phone-screen-body {
-    height: 390px;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    background-color: #ffffff;
-}
-
-.screen-animate {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    animation: screenFadeSlide 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@keyframes screenFadeSlide {
+@keyframes guideStepFade {
     from {
         opacity: 0;
-        transform: translateY(12px) scale(0.985);
+        transform: translateY(14px);
     }
     to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
     }
 }
 
-.live-dot {
-    width: 7px;
-    height: 7px;
-    background-color: #16a34a;
-    border-radius: 50%;
-    display: inline-block;
-    animation: pulseLive 1.4s infinite;
-}
-
-@keyframes pulseLive {
-    0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.6); }
-    70% { box-shadow: 0 0 0 6px rgba(22, 163, 74, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
-}
-
-.phone-menu-item {
-    transition: background-color 0.15s ease, transform 0.15s ease;
-    border-radius: 8px;
-}
-
-.phone-menu-item:hover {
-    background-color: var(--cream-bg);
-    transform: translateX(3px);
-}
-
-.score-bar-fill {
-    height: 6px;
-    background-color: var(--forest-primary);
-    border-radius: 99px;
-    animation: growBar 0.65s ease-out forwards;
-}
-
-@keyframes growBar {
-    from { width: 0%; }
-}
-
-.phone-tab {
-    color: var(--text-muted);
-    font-weight: 500;
-    transition: color 0.2s ease, transform 0.15s ease;
-}
-
-.phone-tab:active {
-    transform: scale(0.94);
-}
-
-.phone-tab .tab-pill {
-    transition: background-color 0.25s ease, transform 0.2s ease;
-}
-
-.phone-tab.active {
-    color: var(--forest-primary);
-    font-weight: 700;
-}
-
-.phone-tab.active .tab-pill {
-    background-color: var(--forest-subtle);
-    transform: scale(1.06);
-}
-
-/* Kartu SDG 4 */
-.sdg-card {
-    background: linear-gradient(135deg, #c5192d 0%, #991b1b 100%);
-}
-
-.sdg-watermark {
-    position: absolute;
-    right: -10px;
-    bottom: -35px;
-    font-size: 11rem;
-    font-weight: 800;
-    color: rgba(255, 255, 255, 0.08);
-    line-height: 1;
-    pointer-events: none;
-}
-
-/* Tab Peran Responsif */
-.role-tab {
-    color: var(--text-muted);
-    border: none;
-    font-size: 0.88rem;
-    white-space: nowrap;
-    transition: all 0.2s ease;
-}
-
-.role-tab.active {
-    background-color: var(--forest-primary) !important;
-    color: #ffffff !important;
-}
-
-.role-panel-animate {
-    animation: screenFadeSlide 0.3s ease forwards;
-}
-
-/* Kartu Umum & Bento */
-.app-card {
-    border: 1px solid #e4e7e4;
-    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-}
-
-.app-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--forest-primary);
-    box-shadow: 0 12px 24px rgba(15, 92, 86, 0.08);
-}
-
-.bento-featured {
-    background: linear-gradient(145deg, #0f5c56 0%, #0a423e 100%);
-    color: #ffffff;
-    border: none;
-}
-
-.bento-featured:hover {
-    box-shadow: 0 16px 32px rgba(15, 92, 86, 0.22);
-}
-
-.tech-pill {
-    white-space: normal;
-    line-height: 1.4;
-    transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
-}
-
-.tech-pill:hover {
-    transform: translateY(-2px);
-    border-color: var(--forest-primary) !important;
-    background-color: var(--forest-subtle) !important;
-}
-
-/* CTA Box */
-.cta-box {
-    background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest-primary) 100%);
-}
-
-.cta-pattern {
-    position: absolute;
-    inset: 0;
-    background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-    background-size: 36px 36px;
-    pointer-events: none;
-}
-
-.cta-badge {
-    background-color: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    color: #ffffff;
-}
-
-/* Penyesuaian Layar HP Kecil (< 576px) */
 @media (max-width: 575.98px) {
-    .eyebrow-label {
-        font-size: 0.65rem;
-        letter-spacing: 0.05em;
+    .spotify-cover-art {
+        width: 108px;
+        height: 108px;
     }
 
-    .stat-icon-box {
-        width: 38px;
-        height: 38px;
-    }
-
-    .stat-icon-box svg {
-        width: 21px;
-        height: 21px;
-    }
-
-    .stat-title {
-        font-size: 0.82rem;
-    }
-
-    .stat-label {
-        font-size: 0.64rem;
-    }
-
-    .role-tab {
-        font-size: 0.78rem;
-        padding-left: 0.65rem !important;
-        padding-right: 0.65rem !important;
-    }
-
-    .phone-wrapper {
-        max-width: 285px;
-    }
-
-    .phone-frame {
-        border-width: 8px;
-        border-radius: 30px;
-    }
-
-    .phone-screen-body {
-        height: 375px;
-    }
-
-    .tech-pill {
-        font-size: 0.72rem;
+    .spotify-cover-art svg {
+        width: 88px;
+        height: 88px;
     }
 }
