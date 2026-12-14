@@ -86,8 +86,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const guideData = {
         mahasiswa: {
-            image: "SourceImage/kelas.png",
-            imageAlt: "Tampilan layar Kelas untuk Mahasiswa di aplikasi PraktiKu",
+            // Sesuaikan nama file gambar di bawah dengan isi folder SourceImage/
+            images: [
+                {
+                    src: "SourceImage/kelas_mhs.png",
+                    alt: "Tampilan layar Kelas Mahasiswa di PraktiKu",
+                    caption: "Daftar Kelas"
+                },
+                {
+                    src: "SourceImage/beranda.png",
+                    alt: "Tampilan Beranda Mahasiswa di PraktiKu",
+                    caption: "Beranda"
+                },
+                {
+                    src: "SourceImage/profil.png",
+                    alt: "Tampilan Profil Pengguna di PraktiKu",
+                    caption: "Profil Pengguna"
+                }
+            ],
             steps: [
                 {
                     judul: "Gabung ke kelas praktikum",
@@ -108,7 +124,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ]
         },
         asisten: {
-            image: null,
+            images: [],
             steps: [
                 {
                     judul: "Buka kelas yang diasisteni",
@@ -129,7 +145,8 @@ document.addEventListener("DOMContentLoaded", () => {
             ]
         },
         dosen: {
-            image: null,
+            // Tambahkan daftar gambar Dosen di sini dengan format yang sama seperti mahasiswa
+            images: [],
             steps: [
                 {
                     judul: "Buat kelas baru",
@@ -165,18 +182,27 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
         `).join("");
 
-        if (data.image) {
-            guideRoleContent.innerHTML = `
-                <div class="row align-items-center g-4">
-                    <div class="col-12 col-lg-7">
-                        <div class="plain-section-box">
-                            ${stepsHtml}
-                        </div>
+        if (data.images && data.images.length > 0) {
+            const galleryItemsHtml = data.images.map((img) => `
+                <figure class="screenshot-scroll-item mb-0">
+                    <div class="app-screenshot-frame">
+                        <img src="${img.src}" alt="${img.alt}" class="app-screenshot-img" onerror="this.closest('.screenshot-scroll-item').style.display='none'">
                     </div>
-                    <div class="col-12 col-lg-5 d-flex justify-content-center" id="guide-screenshot-col">
-                        <div class="app-screenshot-frame">
-                            <img src="${data.image}" alt="${data.imageAlt}" class="app-screenshot-img" onerror="document.getElementById('guide-screenshot-col').remove()">
-                        </div>
+                    ${img.caption ? `<figcaption class="spotify-muted-text small text-center mt-2">${img.caption}</figcaption>` : ""}
+                </figure>
+            `).join("");
+
+            guideRoleContent.innerHTML = `
+                <div class="plain-section-box mb-4">
+                    ${stepsHtml}
+                </div>
+                <div id="guide-gallery-wrapper">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <span class="spotify-muted-text small fw-semibold">Tampilan Layar Aplikasi</span>
+                        <span class="spotify-muted-text small"><i class="bi bi-arrow-left-right me-1"></i>Geser ke samping</span>
+                    </div>
+                    <div class="screenshot-scroll-track">
+                        ${galleryItemsHtml}
                     </div>
                 </div>
             `;
