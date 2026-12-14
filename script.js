@@ -86,7 +86,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const guideData = {
         mahasiswa: {
-            image: "img/ss-kelas.jpg",
+            image: "SourceImage/kelas.png",
             imageAlt: "Tampilan layar Kelas untuk Mahasiswa di aplikasi PraktiKu",
             steps: [
                 {
@@ -173,9 +173,9 @@ document.addEventListener("DOMContentLoaded", () => {
                             ${stepsHtml}
                         </div>
                     </div>
-                    <div class="col-12 col-lg-5 d-flex justify-content-center">
+                    <div class="col-12 col-lg-5 d-flex justify-content-center" id="guide-screenshot-col">
                         <div class="app-screenshot-frame">
-                            <img src="${data.image}" alt="${data.imageAlt}" class="app-screenshot-img">
+                            <img src="${data.image}" alt="${data.imageAlt}" class="app-screenshot-img" onerror="document.getElementById('guide-screenshot-col').remove()">
                         </div>
                     </div>
                 </div>
