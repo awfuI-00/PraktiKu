@@ -88,47 +88,47 @@ document.addEventListener("DOMContentLoaded", () => {
         mahasiswa: {
             images: [
                 {
-                    src: "SourceImage/beranda.jpg",
+                    src: "SourceImage/beranda_mhs.png",
                     alt: "Layar Beranda Mahasiswa di PraktiKu",
                     caption: "1. Beranda Mahasiswa"
                 },
                 {
-                    src: "SourceImage/kelas_mhs.jpg",
+                    src: "SourceImage/kelas_mhs.png",
                     alt: "Daftar Kelas Mahasiswa di PraktiKu",
                     caption: "2. Daftar Kelas"
                 },
                 {
-                    src: "SourceImage/modul_kelas_mhs.jpg",
-                    alt: "Daftar Modul Praktikum dan Rubrik",
-                    caption: "3. Modul Praktikum"
-                },
-                {
-                    src: "SourceImage/kumpul_laporan_mhs.jpg",
-                    alt: "Form Kumpul Tautan Laporan",
-                    caption: "4. Kumpul Laporan"
-                },
-                {
-                    src: "SourceImage/sesi_kelas_mhs.jpg",
+                    src: "SourceImage/sesi_mhs.png",
                     alt: "Jadwal Sesi dan Status Presensi Mahasiswa",
-                    caption: "5. Sesi & Presensi"
+                    caption: "3. Sesi & Presensi"
                 },
                 {
-                    src: "SourceImage/laporan_mhs.jpg",
+                    src: "SourceImage/modul_mhs.png",
+                    alt: "Daftar Modul Praktikum dan Rubrik",
+                    caption: "4. Modul Praktikum"
+                },
+                {
+                    src: "SourceImage/kumpul_mhs.png",
+                    alt: "Form Kumpul Tautan Laporan",
+                    caption: "5. Kumpul Laporan"
+                },
+                {
+                    src: "SourceImage/laporan_mhs.png",
                     alt: "Status dan Nilai Laporan Praktikum",
                     caption: "6. Status & Nilai Laporan"
                 },
                 {
-                    src: "SourceImage/pengumuman_mhs.jpg",
+                    src: "SourceImage/pengumuman_mhs.png",
                     alt: "Papan Pengumuman Kelas",
                     caption: "7. Papan Pengumuman"
                 },
                 {
-                    src: "SourceImage/rekap_mhs.jpg",
+                    src: "SourceImage/rekap_mhs.png",
                     alt: "Rekap Nilai Akhir dan Kehadiran Mahasiswa",
                     caption: "8. Rekap Nilai & Kehadiran"
                 },
                 {
-                    src: "SourceImage/profil_mhs.jpg",
+                    src: "SourceImage/profile_mhs.png",
                     alt: "Profil Pengguna Mahasiswa",
                     caption: "9. Profil Pengguna"
                 }
@@ -153,7 +153,43 @@ document.addEventListener("DOMContentLoaded", () => {
             ]
         },
         asisten: {
-            images: [],
+            images: [
+                {
+                    src: "SourceImage/beranda_asisten.png",
+                    alt: "Layar Beranda Asisten di PraktiKu",
+                    caption: "1. Beranda Asisten"
+                },
+                {
+                    src: "SourceImage/kelas_asisten.png",
+                    alt: "Daftar Kelas yang Diasisteni",
+                    caption: "2. Kelas Diasisteni"
+                },
+                {
+                    src: "SourceImage/sesi_asisten.png",
+                    alt: "Buka Sesi Presensi Kode 4 Digit",
+                    caption: "3. Sesi Presensi 4 Digit"
+                },
+                {
+                    src: "SourceImage/laporan_asisten.png",
+                    alt: "Daftar Laporan Masuk Mahasiswa",
+                    caption: "4. Laporan Masuk"
+                },
+                {
+                    src: "SourceImage/nilai_asisten.png",
+                    alt: "Form Penilaian Rubrik Bobot 100",
+                    caption: "5. Penilaian Rubrik"
+                },
+                {
+                    src: "SourceImage/pengumuman_asisten.png",
+                    alt: "Papan Pengumuman Kelas Asisten",
+                    caption: "6. Pengumuman Kelas"
+                },
+                {
+                    src: "SourceImage/rekap_asisten.png",
+                    alt: "Rekap Kehadiran dan Nilai Kelas",
+                    caption: "7. Rekap Kelas"
+                }
+            ],
             steps: [
                 {
                     judul: "Buka kelas yang diasisteni",
@@ -174,7 +210,48 @@ document.addEventListener("DOMContentLoaded", () => {
             ]
         },
         dosen: {
-            images: [],
+            images: [
+                {
+                    src: "SourceImage/beranda_dosen.png",
+                    alt: "Layar Beranda Dosen di PraktiKu",
+                    caption: "1. Beranda Dosen"
+                },
+                {
+                    src: "SourceImage/kelas_dosen.png",
+                    alt: "Daftar dan Buat Kelas Baru oleh Dosen",
+                    caption: "2. Kelola & Buat Kelas"
+                },
+                {
+                    src: "SourceImage/anggota_dosen.png",
+                    alt: "Daftar Anggota Kelas dan Penunjukan Asisten",
+                    caption: "3. Anggota & Tunjuk Asisten"
+                },
+                {
+                    src: "SourceImage/modul_dosen.png",
+                    alt: "Susun Modul dan Rubrik Penilaian Bobot 100",
+                    caption: "4. Modul & Rubrik 100"
+                },
+                {
+                    src: "SourceImage/sesi_dosen.png",
+                    alt: "Monitoring Sesi Presensi Kelas",
+                    caption: "5. Monitoring Sesi"
+                },
+                {
+                    src: "SourceImage/laporan_dosen.png",
+                    alt: "Monitoring Pengumpulan Laporan Mahasiswa",
+                    caption: "6. Monitoring Laporan"
+                },
+                {
+                    src: "SourceImage/rekap_dosen.png",
+                    alt: "Rekap Nilai Akhir dan Ekspor Excel",
+                    caption: "7. Rekap & Ekspor Excel"
+                },
+                {
+                    src: "SourceImage/profile_dosen.png",
+                    alt: "Profil Pengguna Dosen",
+                    caption: "8. Profil Dosen"
+                }
+            ],
             steps: [
                 {
                     judul: "Buat kelas baru",
@@ -196,6 +273,55 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     };
 
+    function setupGalleryInteraction() {
+        const track = document.getElementById("screenshotScrollTrack");
+        const prevBtn = document.getElementById("galleryPrevBtn");
+        const nextBtn = document.getElementById("galleryNextBtn");
+        if (!track) return;
+
+        if (prevBtn) {
+            prevBtn.addEventListener("click", () => {
+                track.scrollBy({ left: -260, behavior: "smooth" });
+            });
+        }
+
+        if (nextBtn) {
+            nextBtn.addEventListener("click", () => {
+                track.scrollBy({ left: 260, behavior: "smooth" });
+            });
+        }
+
+        // Dukungan klik-tahan dan geser dengan mouse di desktop
+        let isDown = false;
+        let startX = 0;
+        let scrollLeft = 0;
+
+        track.addEventListener("mousedown", (e) => {
+            isDown = true;
+            track.classList.add("is-dragging");
+            startX = e.pageX - track.offsetLeft;
+            scrollLeft = track.scrollLeft;
+        });
+
+        track.addEventListener("mouseleave", () => {
+            isDown = false;
+            track.classList.remove("is-dragging");
+        });
+
+        track.addEventListener("mouseup", () => {
+            isDown = false;
+            track.classList.remove("is-dragging");
+        });
+
+        track.addEventListener("mousemove", (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - track.offsetLeft;
+            const walk = (x - startX) * 1.5;
+            track.scrollLeft = scrollLeft - walk;
+        });
+    }
+
     function renderGuideRole(roleKey) {
         if (!guideRoleContent || !guideData[roleKey]) return;
         const data = guideData[roleKey];
@@ -214,9 +340,9 @@ document.addEventListener("DOMContentLoaded", () => {
             const galleryItemsHtml = data.images.map((img) => `
                 <figure class="screenshot-scroll-item mb-0">
                     <div class="app-screenshot-frame">
-                        <img src="${img.src}" alt="${img.alt}" class="app-screenshot-img" onerror="this.closest('.screenshot-scroll-item').style.display='none'">
+                        <img src="${img.src}" alt="${img.alt}" class="app-screenshot-img" draggable="false" onerror="this.closest('.screenshot-scroll-item').style.display='none'">
                     </div>
-                    ${img.caption ? `<figcaption class="spotify-muted-text small text-center mt-2">${img.caption}</figcaption>` : ""}
+                    ${img.caption ? `<figcaption class="spotify-muted-text small text-center mt-2 fw-medium">${img.caption}</figcaption>` : ""}
                 </figure>
             `).join("");
 
@@ -225,15 +351,23 @@ document.addEventListener("DOMContentLoaded", () => {
                     ${stepsHtml}
                 </div>
                 <div id="guide-gallery-wrapper">
-                    <div class="d-flex align-items-center justify-content-between mb-2">
-                        <span class="spotify-muted-text small fw-semibold">Tampilan Layar Aplikasi (${data.images.length} layar)</span>
-                        <span class="spotify-muted-text small"><i class="bi bi-arrow-left-right me-1"></i>Geser ke samping</span>
+                    <div class="d-flex align-items-center justify-content-between mb-2 gap-2">
+                        <span class="spotify-muted-text small fw-semibold">Tampilan Layar Aplikasi</span>
+                        <div class="d-flex align-items-center gap-2">
+                            <button type="button" id="galleryPrevBtn" class="btn btn-sm gallery-nav-btn rounded-circle" aria-label="Geser Kiri">
+                                <i class="bi bi-chevron-left"></i>
+                            </button>
+                            <button type="button" id="galleryNextBtn" class="btn btn-sm gallery-nav-btn rounded-circle" aria-label="Geser Kanan">
+                                <i class="bi bi-chevron-right"></i>
+                            </button>
+                        </div>
                     </div>
-                    <div class="screenshot-scroll-track">
+                    <div id="screenshotScrollTrack" class="screenshot-scroll-track">
                         ${galleryItemsHtml}
                     </div>
                 </div>
             `;
+            setupGalleryInteraction();
         } else {
             guideRoleContent.innerHTML = `
                 <div class="plain-section-box">

@@ -242,7 +242,7 @@ section {
 /* Bingkai Screenshot Asli Aplikasi */
 .app-screenshot-frame {
     width: 100%;
-    max-width: 240px;
+    max-width: 245px;
     border-radius: 16px;
     overflow: hidden;
     border: 2px solid var(--border-subtle);
@@ -253,6 +253,66 @@ section {
     display: block;
     width: 100%;
     height: auto;
+    user-select: none;
+}
+
+/* Galeri Screenshot yang Bisa Digulir ke Samping */
+.gallery-nav-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+}
+
+.gallery-nav-btn:hover {
+    background-color: var(--forest-primary);
+    border-color: var(--forest-primary);
+    color: #ffffff;
+}
+
+.screenshot-scroll-track {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    overflow-x: auto;
+    padding-bottom: 0.75rem;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    cursor: grab;
+}
+
+.screenshot-scroll-track.is-dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+}
+
+.screenshot-scroll-track::-webkit-scrollbar {
+    height: 6px;
+}
+
+.screenshot-scroll-track::-webkit-scrollbar-track {
+    background: var(--bg-card);
+    border-radius: 3px;
+}
+
+.screenshot-scroll-track::-webkit-scrollbar-thumb {
+    background: var(--forest-primary);
+    border-radius: 3px;
+}
+
+.screenshot-scroll-item {
+    flex: 0 0 auto;
+    width: 240px;
+    scroll-snap-align: start;
+}
+
+.screenshot-scroll-item .app-screenshot-frame {
+    max-width: 100%;
 }
 
 /* Kartu Alur & Kotak Konten Polos */
@@ -401,7 +461,11 @@ section {
     }
 
     .app-screenshot-frame {
-        max-width: 210px;
+        max-width: 215px;
+    }
+
+    .screenshot-scroll-item {
+        width: 205px;
     }
 
     .guide-switcher {
