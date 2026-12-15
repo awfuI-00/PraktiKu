@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="id" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SDG 4 — PraktiKu</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='22' fill='%230F5C56'/%3E%3Cpath fill='%23176A63' d='M0,36h108v1H0zM0,72h108v1H0zM36,0h1v108h-1zM72,0h1v108h-1z'/%3E%3Cpath fill='%23FAF8F4' d='M34,27h40a4,4 0 0 1 4,4v46a4,4 0 0 1 -4,4H34a2,2 0 0 1 -2,-2V29a2,2 0 0 1 2,-2z'/%3E%3Cpath fill='%23DDECE9' d='M32,27h7v54h-7z'/%3E%3Cpath fill='%23F59E0B' d='M62,27h9v17l-4.5,-3.6L62,44z'/%3E%3Cpath fill='%230F5C56' d='M44,39h13a10.5,10.5 0 0 1 0,21h-7v11h-6zM50,45v9h7a4.5,4.5 0 0 0 0,-9z'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="spotify-body">
+
+    <!-- Top Navbar -->
+    <header class="spotify-topbar">
+        <nav class="container-fluid px-3 px-md-4 d-flex align-items-center justify-content-between position-relative" style="height: 64px;">
+            
+            <a href="index.html" class="d-inline-flex align-items-center text-decoration-none z-1 nav-close-trigger" aria-label="Beranda">
+                <svg width="34" height="34" viewBox="0 0 108 108" class="rounded-3" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="108" height="108" fill="#0F5C56"/>
+                    <path fill="#176A63" d="M0,36h108v1H0zM0,72h108v1H0zM36,0h1v108h-1zM72,0h1v108h-1z"/>
+                    <path fill="#FAF8F4" d="M34,27h40a4,4 0 0 1 4,4v46a4,4 0 0 1 -4,4H34a2,2 0 0 1 -2,-2V29a2,2 0 0 1 2,-2z"/>
+                    <path fill="#DDECE9" d="M32,27h7v54h-7z"/>
+                    <path fill="#F59E0B" d="M62,27h9v17l-4.5,-3.6L62,44z"/>
+                    <path fill="#0F5C56" d="M44,39h13a10.5,10.5 0 0 1 0,21h-7v11h-6zM50,45v9h7a4.5,4.5 0 0 0 0,-9z"/>
+                </svg>
+            </a>
+
+            <a href="index.html" class="position-absolute top-50 start-50 translate-middle text-decoration-none fw-extrabold fs-5 spotify-brand-title nav-close-trigger">
+                PraktiKu
+            </a>
+
+            <button type="button" id="spotifyMenuToggle" class="spotify-hamburger-btn z-1" aria-label="Buka Menu" aria-expanded="false">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+
+        </nav>
+    </header>
+
+    <div id="spotifyBackdrop" class="spotify-backdrop"></div>
+
+    <!-- Side Drawer -->
+    <aside id="spotifyDrawer" class="spotify-drawer" aria-hidden="true">
+        <div class="d-flex flex-column justify-content-between h-100 p-4">
+            
+            <div class="pt-2">
+                <div class="text-uppercase spotify-muted-text fw-bold mb-3" style="font-size: 0.7rem; letter-spacing: 0.08em;">
+                    Navigasi
+                </div>
+                <ul class="list-unstyled spotify-drawer-list mb-0">
+                    <li class="spotify-drawer-item" style="--item-index: 1;">
+                        <a href="index.html" class="spotify-drawer-link nav-close-trigger d-flex align-items-center justify-content-between">
+                            <span>Beranda</span>
+                            <i class="bi bi-house spotify-muted-text fs-6"></i>
+                        </a>
+                    </li>
+                    <li class="spotify-drawer-item" style="--item-index: 2;">
+                        <a href="tentang.html" class="spotify-drawer-link nav-close-trigger d-flex align-items-center justify-content-between">
+                            <span>Tentang PraktiKu</span>
+                            <i class="bi bi-info-circle spotify-muted-text fs-6"></i>
+                        </a>
+                    </li>
+                    <li class="spotify-drawer-item" style="--item-index: 3;">
+                        <a href="sdg.html" class="spotify-drawer-link nav-close-trigger d-flex align-items-center justify-content-between">
+                            <span>SDG 4</span>
+                            <span class="badge bg-warning-subtle text-warning-emphasis rounded-pill" style="font-size: 0.72rem;">4.3, 4.4 & 4.a</span>
+                        </a>
+                    </li>
+                    <li class="spotify-drawer-item" style="--item-index: 4;">
+                        <a href="tim.html" class="spotify-drawer-link nav-close-trigger d-flex align-items-center justify-content-between">
+                            <span>Tim Pengembang</span>
+                            <i class="bi bi-people spotify-muted-text fs-6"></i>
+                        </a>
+                    </li>
+                    <li class="spotify-drawer-item" style="--item-index: 5;">
+                        <a href="panduan.html" class="spotify-drawer-link nav-close-trigger d-flex align-items-center justify-content-between">
+                            <span>Panduan Penggunaan</span>
+                            <i class="bi bi-journal-text spotify-muted-text fs-6"></i>
+                        </a>
+                    </li>
+                    <li class="spotify-drawer-item" style="--item-index: 6;">
+                        <a href="panduan.html#alur" class="spotify-drawer-link nav-close-trigger d-flex align-items-center justify-content-between">
+                            <span>Alur Praktikum</span>
+                            <i class="bi bi-chevron-right spotify-muted-text fs-6"></i>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="spotify-drawer-divider my-3"></div>
+
+                <ul class="list-unstyled spotify-drawer-list mb-0">
+                    <li class="spotify-drawer-item" style="--item-index: 7;">
+                        <a href="index.html#unduh" class="spotify-drawer-link spotify-drawer-link-accent nav-close-trigger d-flex align-items-center justify-content-between">
+                            <span>Download</span>
+                            <i class="bi bi-download fs-5"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <button type="button" id="themeToggleBtn" class="btn spotify-theme-btn w-100 rounded-3 py-2 px-3 mb-3 d-flex align-items-center justify-content-between" aria-label="Ganti Tema Warna">
+                    <span class="d-flex align-items-center gap-2 fw-semibold" style="font-size: 0.85rem;">
+                        <i id="themeIcon" class="bi bi-sun-fill text-warning"></i>
+                        <span id="themeLabel">Mode Terang</span>
+                    </span>
+                    <span class="badge rounded-pill spotify-theme-badge" id="themeCurrentBadge">Dark</span>
+                </button>
+
+                <div class="spotify-drawer-footer pt-3 d-flex align-items-center gap-2">
+                    <svg width="24" height="24" viewBox="0 0 108 108" class="rounded-2 flex-shrink-0" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="108" height="108" fill="#0F5C56"/>
+                        <path fill="#FAF8F4" d="M34,27h40a4,4 0 0 1 4,4v46a4,4 0 0 1 -4,4H34a2,2 0 0 1 -2,-2V29a2,2 0 0 1 2,-2z"/>
+                        <path fill="#F59E0B" d="M62,27h9v17l-4.5,-3.6L62,44z"/>
+                        <path fill="#0F5C56" d="M44,39h13a10.5,10.5 0 0 1 0,21h-7v11h-6zM50,45v9h7a4.5,4.5 0 0 0 0,-9z"/>
+                    </svg>
+                    <span class="spotify-muted-text" style="font-size: 0.78rem;">PraktiKu v1.1</span>
+                </div>
+            </div>
+
+        </div>
+    </aside>
+
+    <!-- Main Container -->
+    <main class="container-fluid px-0 px-sm-2 px-md-3 py-0 py-sm-2">
+        <div class="spotify-panel spotify-mobile-shell overflow-hidden">
+
+            <!-- Hero Teal Solid -->
+            <section class="spotify-hero-solid px-3 py-4 p-sm-4 p-md-5">
+                <div class="container-xl py-2 py-md-3">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                        <a href="index.html" class="btn btn-sm btn-outline-light rounded-pill px-3">
+                            <i class="bi bi-arrow-left me-1"></i> Kembali ke Beranda
+                        </a>
+                        <span class="badge bg-black bg-opacity-25 text-white fw-bold rounded-pill px-3 py-1" style="font-size: 0.72rem; letter-spacing: 0.06em;">
+                            SDG 4 • 4.3, 4.4 & 4.a
+                        </span>
+                    </div>
+                    <h1 class="display-5 fw-extrabold text-white mb-2">Kaitan dengan SDG 4</h1>
+                    <p class="text-white-75 mb-0" style="max-width: 680px;">
+                        Kontribusi PraktiKu dalam mendukung pendidikan tinggi yang berkualitas, inklusif, dan tertib administrasi pada kegiatan praktikum laboratorium.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Konten SDG 4 -->
+            <div class="px-3 py-4 p-sm-4 p-md-5">
+                <div class="container-xl px-0 px-sm-2">
+
+                    <section class="mb-4">
+                        <div class="mb-3">
+                            <h2 class="h4 fw-bold spotify-heading mb-1">Target SDG 4 (Pendidikan Berkualitas)</h2>
+                            <p class="spotify-muted-text small mb-0">Tiga target utama yang selaras dengan implementasi PraktiKu di perguruan tinggi</p>
+                        </div>
+
+                        <div class="plain-section-box">
+                            <div class="mb-4">
+                                <span class="badge bg-forest-pill rounded-pill mb-2">Target 4.3</span>
+                                <h3 class="h6 fw-bold spotify-heading mb-1">Akses Setara bagi Semua Peserta Kelas</h3>
+                                <p class="spotify-muted-text small mb-0">
+                                    Semua peserta kelas memiliki akses yang sama ke presensi sesi, pengumpulan laporan, pengumuman modul, dan rincian nilai lewat HP Android masing-masing tanpa bergantung pada catatan manual.
+                                </p>
+                            </div>
+                            <div class="mb-4">
+                                <span class="badge bg-forest-pill rounded-pill mb-2">Target 4.4</span>
+                                <h3 class="h6 fw-bold spotify-heading mb-1">Keterampilan Teknis dan Digital</h3>
+                                <p class="spotify-muted-text small mb-0">
+                                    Mahasiswa dan asisten terbiasa mengelola dokumentasi praktikum berbasis tautan digital serta mengikuti kriteria penilaian rubrik yang jelas pada setiap modul.
+                                </p>
+                            </div>
+                            <div>
+                                <span class="badge bg-forest-pill rounded-pill mb-2">Target 4.a</span>
+                                <h3 class="h6 fw-bold spotify-heading mb-1">Fasilitas Belajar yang Tertib dan Terdokumentasi</h3>
+                                <p class="spotify-muted-text small mb-0">
+                                    Mendukung lingkungan belajar yang tertib dan terdokumentasi dengan memangkas presensi kertas, laporan yang tercecer di chat, dan rekap nilai manual.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 border-top border-secondary-subtle">
+                        <a href="tentang.html" class="text-decoration-none small fw-bold spotify-accent-link">
+                            <i class="bi bi-arrow-left me-1"></i> Tentang PraktiKu
+                        </a>
+                        <a href="tim.html" class="text-decoration-none small fw-bold spotify-accent-link">
+                            Tim Pengembang <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="container-fluid px-4 py-3 text-center spotify-muted-text small">
+        <span>&copy; 2026 PraktiKu</span>
+        <span class="mx-2">•</span>
+        <a href="privasi.html" class="spotify-accent-link text-decoration-none fw-semibold">Kebijakan Privasi</a>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
