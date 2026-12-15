@@ -88,49 +88,24 @@ document.addEventListener("DOMContentLoaded", () => {
         mahasiswa: {
             images: [
                 {
-                    src: "SourceImage/beranda_mhs.png",
-                    alt: "Layar Beranda Mahasiswa di PraktiKu",
-                    caption: "1. Beranda Mahasiswa"
+                    src: "SourceImage/mahasiswa/gabung_kelas_mahasiswa.png",
+                    alt: "Berhasil Bergabung ke Kelas Praktikum",
+                    caption: "1. Gabung ke Kelas"
                 },
                 {
-                    src: "SourceImage/kelas_mhs.png",
-                    alt: "Daftar Kelas Mahasiswa di PraktiKu",
-                    caption: "2. Daftar Kelas"
+                    src: "SourceImage/mahasiswa/hasil_presensi_mahasiswa.png",
+                    alt: "Status Kehadiran Presensi Mahasiswa",
+                    caption: "2. Isi Presensi 4 Digit"
                 },
                 {
-                    src: "SourceImage/sesi_mhs.png",
-                    alt: "Jadwal Sesi dan Status Presensi Mahasiswa",
-                    caption: "3. Sesi & Presensi"
+                    src: "SourceImage/mahasiswa/tautan_laporan_mahasiswa.png",
+                    alt: "Pengumpulan Tautan Laporan Praktikum",
+                    caption: "3. Kumpulkan Tautan Laporan"
                 },
                 {
-                    src: "SourceImage/modul_mhs.png",
-                    alt: "Daftar Modul Praktikum dan Rubrik",
-                    caption: "4. Modul Praktikum"
-                },
-                {
-                    src: "SourceImage/kumpul_mhs.png",
-                    alt: "Form Kumpul Tautan Laporan",
-                    caption: "5. Kumpul Laporan"
-                },
-                {
-                    src: "SourceImage/laporan_mhs.png",
-                    alt: "Status dan Nilai Laporan Praktikum",
-                    caption: "6. Status & Nilai Laporan"
-                },
-                {
-                    src: "SourceImage/pengumuman_mhs.png",
-                    alt: "Papan Pengumuman Kelas",
-                    caption: "7. Papan Pengumuman"
-                },
-                {
-                    src: "SourceImage/rekap_mhs.png",
-                    alt: "Rekap Nilai Akhir dan Kehadiran Mahasiswa",
-                    caption: "8. Rekap Nilai & Kehadiran"
-                },
-                {
-                    src: "SourceImage/profile_mhs.png",
-                    alt: "Profil Pengguna Mahasiswa",
-                    caption: "9. Profil Pengguna"
+                    src: "SourceImage/mahasiswa/cek_mahasiswa.png",
+                    alt: "Cek Status Revisi dan Nilai Laporan",
+                    caption: "4. Cek Revisi dan Nilai"
                 }
             ],
             steps: [
@@ -155,39 +130,24 @@ document.addEventListener("DOMContentLoaded", () => {
         asisten: {
             images: [
                 {
-                    src: "SourceImage/beranda_asisten.png",
-                    alt: "Layar Beranda Asisten di PraktiKu",
-                    caption: "1. Beranda Asisten"
+                    src: "SourceImage/asisten/asisten.png",
+                    alt: "Daftar Anggota Kelas dan Status Asisten di PraktiKu",
+                    caption: "1. Status Asisten di Kelas"
                 },
                 {
-                    src: "SourceImage/kelas_asisten.png",
-                    alt: "Daftar Kelas yang Diasisteni",
-                    caption: "2. Kelas Diasisteni"
+                    src: "SourceImage/asisten/sesi_asisten.png",
+                    alt: "Detail Sesi dan Kode Presensi 4 Digit",
+                    caption: "2. Sesi Presensi 4 Digit"
                 },
                 {
-                    src: "SourceImage/sesi_asisten.png",
-                    alt: "Buka Sesi Presensi Kode 4 Digit",
-                    caption: "3. Sesi Presensi 4 Digit"
-                },
-                {
-                    src: "SourceImage/laporan_asisten.png",
+                    src: "SourceImage/asisten/cek_laporan_asisten.png",
                     alt: "Daftar Laporan Masuk Mahasiswa",
-                    caption: "4. Laporan Masuk"
+                    caption: "3. Daftar Laporan Masuk"
                 },
                 {
-                    src: "SourceImage/nilai_asisten.png",
-                    alt: "Form Penilaian Rubrik Bobot 100",
-                    caption: "5. Penilaian Rubrik"
-                },
-                {
-                    src: "SourceImage/pengumuman_asisten.png",
-                    alt: "Papan Pengumuman Kelas Asisten",
-                    caption: "6. Pengumuman Kelas"
-                },
-                {
-                    src: "SourceImage/rekap_asisten.png",
-                    alt: "Rekap Kehadiran dan Nilai Kelas",
-                    caption: "7. Rekap Kelas"
+                    src: "SourceImage/asisten/beri_skor_asisten.png",
+                    alt: "Form Penilaian Laporan dan Revisi",
+                    caption: "4. Penilaian & Revisi Laporan"
                 }
             ],
             steps: [
@@ -212,44 +172,24 @@ document.addEventListener("DOMContentLoaded", () => {
         dosen: {
             images: [
                 {
-                    src: "SourceImage/beranda_dosen.png",
-                    alt: "Layar Beranda Dosen di PraktiKu",
-                    caption: "1. Beranda Dosen"
+                    src: "SourceImage/dosen/kelas_baru_dosen.png",
+                    alt: "Form Buat Kelas Baru oleh Dosen di PraktiKu",
+                    caption: "1. Buat Kelas Baru"
                 },
                 {
-                    src: "SourceImage/kelas_dosen.png",
-                    alt: "Daftar dan Buat Kelas Baru oleh Dosen",
-                    caption: "2. Kelola & Buat Kelas"
-                },
-                {
-                    src: "SourceImage/anggota_dosen.png",
+                    src: "SourceImage/dosen/tunjuk_asisten_kelas_dosen.png",
                     alt: "Daftar Anggota Kelas dan Penunjukan Asisten",
-                    caption: "3. Anggota & Tunjuk Asisten"
+                    caption: "2. Tunjuk Asisten Kelas"
                 },
                 {
-                    src: "SourceImage/modul_dosen.png",
-                    alt: "Susun Modul dan Rubrik Penilaian Bobot 100",
-                    caption: "4. Modul & Rubrik 100"
+                    src: "SourceImage/dosen/susun_modul_dosen.png",
+                    alt: "Form Tambah Modul dan Rubrik Penilaian Bobot 100",
+                    caption: "3. Susun Modul & Rubrik 100"
                 },
                 {
-                    src: "SourceImage/sesi_dosen.png",
-                    alt: "Monitoring Sesi Presensi Kelas",
-                    caption: "5. Monitoring Sesi"
-                },
-                {
-                    src: "SourceImage/laporan_dosen.png",
-                    alt: "Monitoring Pengumpulan Laporan Mahasiswa",
-                    caption: "6. Monitoring Laporan"
-                },
-                {
-                    src: "SourceImage/rekap_dosen.png",
-                    alt: "Rekap Nilai Akhir dan Ekspor Excel",
-                    caption: "7. Rekap & Ekspor Excel"
-                },
-                {
-                    src: "SourceImage/profile_dosen.png",
-                    alt: "Profil Pengguna Dosen",
-                    caption: "8. Profil Dosen"
+                    src: "SourceImage/dosen/eksport_nilai_dosen.png",
+                    alt: "Rekap Kehadiran, Nilai Akhir, dan Ekspor Excel",
+                    caption: "4. Rekap & Ekspor Excel (.xlsx)"
                 }
             ],
             steps: [
