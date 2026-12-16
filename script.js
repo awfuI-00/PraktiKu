@@ -328,4 +328,47 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
     }
+
+    // 4. Fragment Pop-up Modal Otomatis di Halaman panduan.html (#instalasi / #akun)
+    const fragmentModalMap = {
+        "#instalasi": "modalInstalasi",
+        "#akun": "modalAkun"
+    };
+
+    function openModalByHash() {
+        const currentHash = window.location.hash;
+        const modalId = fragmentModalMap[currentHash];
+        if (!modalId || typeof bootstrap === "undefined") return;
+
+        const modalEl = document.getElementById(modalId);
+        if (modalEl) {
+            const modalInstance = bootstrap.Modal.getOrCreateInstance(modalEl);
+            modalInstance.show();
+        }
+    }
+
+    // Buka otomatis saat halaman dimuat dengan fragment (mis. panduan.html#instalasi)
+    openModalByHash();
+    window.addEventListener("hashchange", openModalByHash);
+
+    // Sinkronkan URL fragment saat kartu pop-up diklik atau ditutup
+    document.querySelectorAll(".guide-popup-trigger").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const frag = btn.getAttribute("data-fragment");
+            if (frag) {
+                history.replaceState(null, "", `#${frag}`);
+            }
+        });
+    });
+
+    Object.values(fragmentModalMap).forEach((modalId) => {
+        const modalEl = document.getElementById(modalId);
+        if (modalEl) {
+            modalEl.addEventListener("hidden.bs.modal", () => {
+                if (fragmentModalMap[window.location.hash] === modalId) {
+                    history.replaceState(null, "", window.location.pathname + window.location.search);
+                }
+            });
+        }
+    });
 });
