@@ -1,127 +1,114 @@
-/* Variabel Tema Dark Mode */
-:root,
-[data-bs-theme="dark"] {
-    --bg-outer: #000000;
-    --bg-topbar: #0a0a0a;
-    --bg-panel: #121212;
-    --bg-drawer: #141414;
-    --bg-card: #181818;
-    --text-primary: #ffffff;
-    --text-secondary: #a7a7a7;
-    --border-subtle: rgba(255, 255, 255, 0.1);
-    --hover-overlay: rgba(255, 255, 255, 0.08);
-    --forest-primary: #0f5c56;
-    --forest-accent: #1db98a;
-    --accent-orange: #f59e0b;
-    --accent-soft-bg: rgba(29, 185, 138, 0.14);
+:root {
+    --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --teal-deep: #0F5C56;
+    --teal-mid: #176A63;
+    --teal-light: #2A8A82;
+    --teal-soft: #4FB3AA;
+    --paper-cream: #FAF8F4;
+    --paper-edge: #DDECE9;
+    --amber-gold: #F59E0B;
 }
 
-/* Variabel Tema Light Mode */
+[data-bs-theme="dark"] {
+    --bg-outer: #081211;
+    --bg-panel: #0E1C1A;
+    --bg-card: #132523;
+    --bg-card-hover: #19312E;
+    --bg-plain: #11211F;
+    --bg-topbar: rgba(8, 18, 17, 0.90);
+    --border-subtle: rgba(221, 236, 233, 0.12);
+    --text-heading: #FAF8F4;
+    --text-muted: #A7BEBA;
+    --accent-link: #4FB3AA;
+    --pill-bg: rgba(15, 92, 86, 0.45);
+    --pill-text: #8AD6CE;
+    --icon-tile-bg: rgba(15, 92, 86, 0.50);
+    --icon-tile-color: #8AD6CE;
+    --hero-bg: linear-gradient(145deg, #0B4742 0%, #0F5C56 52%, #176A63 100%);
+    --download-bg: linear-gradient(135deg, #0F5C56 0%, #176A63 100%);
+}
+
 [data-bs-theme="light"] {
-    --bg-outer: #efeae1;
-    --bg-topbar: #faf8f4;
-    --bg-panel: #faf8f4;
-    --bg-drawer: #ffffff;
-    --bg-card: #ffffff;
-    --text-primary: #1b2420;
-    --text-secondary: #5a6660;
+    --bg-outer: #EBF1F0;
+    --bg-panel: #FAF8F4;
+    --bg-card: #FFFFFF;
+    --bg-card-hover: #EFF6F5;
+    --bg-plain: #F2F7F6;
+    --bg-topbar: rgba(250, 248, 244, 0.92);
     --border-subtle: rgba(15, 92, 86, 0.14);
-    --hover-overlay: rgba(15, 92, 86, 0.07);
-    --forest-primary: #0f5c56;
-    --forest-accent: #0f5c56;
-    --accent-orange: #f59e0b;
-    --accent-soft-bg: #ddece9;
+    --text-heading: #0D3834;
+    --text-muted: #4A6663;
+    --accent-link: #0F5C56;
+    --pill-bg: rgba(15, 92, 86, 0.11);
+    --pill-text: #0F5C56;
+    --icon-tile-bg: rgba(15, 92, 86, 0.12);
+    --icon-tile-color: #0F5C56;
+    --hero-bg: linear-gradient(145deg, #0F5C56 0%, #176A63 58%, #0B4742 100%);
+    --download-bg: linear-gradient(135deg, #0F5C56 0%, #176A63 100%);
 }
 
 html {
     scroll-behavior: smooth;
-    overflow-x: hidden;
 }
 
 body.spotify-body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: var(--font-main);
     background-color: var(--bg-outer);
-    color: var(--text-primary);
-    padding-top: 64px;
+    color: var(--text-heading);
+    min-height: 100vh;
     overflow-x: hidden;
-}
-
-body.drawer-open {
-    overflow: hidden;
-}
-
-section,
-[id="instalasi"],
-[id="akun"] {
-    scroll-margin-top: 76px;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .fw-extrabold {
     font-weight: 800;
 }
 
-.text-white-75 {
-    color: rgba(255, 255, 255, 0.88) !important;
-}
-
-.spotify-heading {
-    color: var(--text-primary);
-}
-
-.spotify-muted-text {
-    color: var(--text-secondary);
-}
-
-.spotify-accent-link {
-    color: var(--forest-accent);
-}
-
-.spotify-accent-link:hover {
-    text-decoration: underline !important;
-}
-
-/* Top Navbar */
 .spotify-topbar {
-    position: fixed;
+    position: sticky;
     top: 0;
-    left: 0;
-    right: 0;
-    width: 100%;
+    z-index: 1040;
     background-color: var(--bg-topbar);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border-subtle);
-    z-index: 1060;
 }
 
 .spotify-brand-title {
-    color: var(--text-primary);
+    color: var(--text-heading);
     letter-spacing: -0.02em;
 }
 
-/* Tombol Garis 3 / X */
 .spotify-hamburger-btn {
     width: 40px;
     height: 40px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
     background: transparent;
-    border: none;
-    padding: 8px;
     display: inline-flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     gap: 5px;
     cursor: pointer;
+    padding: 0;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.spotify-hamburger-btn:hover {
+    background-color: var(--bg-card);
 }
 
 .hamburger-line {
-    width: 22px;
-    height: 2.2px;
-    background-color: var(--text-primary);
+    width: 18px;
+    height: 2px;
+    background-color: var(--text-heading);
     border-radius: 2px;
-    transition: transform 0.2s ease, opacity 0.2s ease;
+    transition: transform 0.25s ease, opacity 0.2s ease;
 }
 
 .spotify-hamburger-btn.is-active .hamburger-line:nth-child(1) {
-    transform: translateY(7.2px) rotate(45deg);
+    transform: translateY(7px) rotate(45deg);
 }
 
 .spotify-hamburger-btn.is-active .hamburger-line:nth-child(2) {
@@ -129,18 +116,17 @@ section,
 }
 
 .spotify-hamburger-btn.is-active .hamburger-line:nth-child(3) {
-    transform: translateY(-7.2px) rotate(-45deg);
+    transform: translateY(-7px) rotate(-45deg);
 }
 
-/* Backdrop & Side Drawer */
 .spotify-backdrop {
     position: fixed;
     inset: 0;
-    background-color: rgba(0, 0, 0, 0.6);
     z-index: 1045;
+    background: rgba(5, 14, 13, 0.62);
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.2s ease, visibility 0.2s ease;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
 .spotify-backdrop.is-open {
@@ -150,41 +136,46 @@ section,
 
 .spotify-drawer {
     position: fixed;
-    top: 64px;
+    top: 0;
     right: 0;
     bottom: 0;
-    width: 290px;
-    max-width: 82vw;
-    background-color: var(--bg-drawer);
-    border-left: 1px solid var(--border-subtle);
     z-index: 1050;
+    width: min(310px, 84vw);
+    background-color: var(--bg-panel);
+    border-left: 1px solid var(--border-subtle);
     transform: translateX(100%);
-    visibility: hidden;
-    transition: transform 0.24s ease, visibility 0.24s ease;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .spotify-drawer.is-open {
     transform: translateX(0);
-    visibility: visible;
 }
 
 .spotify-drawer-link {
-    padding: 0.65rem 0.85rem;
-    border-radius: 10px;
-    font-size: 0.96rem;
-    font-weight: 700;
-    color: var(--text-primary);
+    padding: 0.72rem 0.85rem;
+    border-radius: 12px;
+    color: var(--text-heading);
     text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.spotify-drawer-link:hover {
-    background-color: var(--hover-overlay);
-    color: var(--forest-accent);
+.spotify-drawer-link:hover,
+.spotify-drawer-link.is-current {
+    background-color: var(--bg-card-hover);
+    color: var(--accent-link);
 }
 
 .spotify-drawer-link-accent {
-    color: var(--forest-accent);
-    background-color: var(--accent-soft-bg);
+    background-color: var(--teal-deep);
+    color: #FAF8F4;
+    font-weight: 700;
+}
+
+.spotify-drawer-link-accent:hover {
+    background-color: var(--teal-mid);
+    color: #FFFFFF;
 }
 
 .spotify-drawer-divider {
@@ -196,266 +187,29 @@ section,
     border-top: 1px solid var(--border-subtle);
 }
 
-/* Tombol Tema Dark / Light */
 .spotify-theme-btn {
-    background-color: var(--hover-overlay);
+    background-color: var(--bg-card);
     border: 1px solid var(--border-subtle);
-    color: var(--text-primary);
+    color: var(--text-heading);
 }
 
 .spotify-theme-btn:hover {
-    background-color: var(--accent-soft-bg);
-    color: var(--text-primary);
+    background-color: var(--bg-card-hover);
+    color: var(--text-heading);
 }
 
 .spotify-theme-badge {
-    background-color: var(--forest-primary);
-    color: #ffffff;
-    font-size: 0.7rem;
+    background-color: var(--pill-bg);
+    color: var(--pill-text);
+    font-size: 0.72rem;
 }
 
-/* Panel Utama */
 .spotify-panel {
     background-color: var(--bg-panel);
     border: 1px solid var(--border-subtle);
+    border-radius: 20px;
 }
 
-.spotify-mobile-shell {
-    border-radius: 1.25rem;
-}
-
-/* Hero Teal Solid dengan Batas Bawah Tegas */
-.spotify-hero-solid {
-    background-color: var(--forest-primary);
-    border-bottom: 3px solid var(--accent-orange);
-}
-
-.hero-main-title {
-    font-size: clamp(2.15rem, 6vw, 3.2rem);
-    letter-spacing: -0.025em;
-    line-height: 1.1;
-}
-
-.hero-main-desc {
-    font-size: 0.98rem;
-    line-height: 1.6;
-}
-
-/* Bingkai Screenshot Asli Aplikasi */
-.app-screenshot-frame {
-    width: 100%;
-    max-width: 245px;
-    border-radius: 16px;
-    overflow: hidden;
-    border: 2px solid var(--border-subtle);
-    background-color: #faf8f4;
-}
-
-.app-screenshot-img {
-    display: block;
-    width: 100%;
-    height: auto;
-    user-select: none;
-}
-
-/* Galeri Screenshot yang Bisa Digulir ke Samping */
-.gallery-nav-btn {
-    width: 32px;
-    height: 32px;
-    padding: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    color: var(--text-primary);
-}
-
-.gallery-nav-btn:hover {
-    background-color: var(--forest-primary);
-    border-color: var(--forest-primary);
-    color: #ffffff;
-}
-
-.screenshot-scroll-track {
-    display: flex;
-    align-items: flex-start;
-    gap: 1rem;
-    overflow-x: auto;
-    padding-bottom: 0.75rem;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    cursor: grab;
-}
-
-.screenshot-scroll-track.is-dragging {
-    cursor: grabbing;
-    scroll-snap-type: none;
-}
-
-.screenshot-scroll-track::-webkit-scrollbar {
-    height: 6px;
-}
-
-.screenshot-scroll-track::-webkit-scrollbar-track {
-    background: var(--bg-card);
-    border-radius: 3px;
-}
-
-.screenshot-scroll-track::-webkit-scrollbar-thumb {
-    background: var(--forest-primary);
-    border-radius: 3px;
-}
-
-.screenshot-scroll-item {
-    flex: 0 0 auto;
-    width: 240px;
-    scroll-snap-align: start;
-}
-
-.screenshot-scroll-item .app-screenshot-frame {
-    max-width: 100%;
-}
-
-/* Kartu Alur & Kotak Konten Polos */
-.spotify-info-card {
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-}
-
-/* Kartu Trigger Pop-up Modal di Halaman Panduan */
-.guide-popup-trigger {
-    cursor: pointer;
-    transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
-}
-
-.guide-popup-trigger:hover {
-    transform: translateY(-2px);
-    border-color: var(--forest-accent);
-    background-color: var(--hover-overlay);
-}
-
-.spotify-modal-content {
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    color: var(--text-primary);
-}
-
-.plain-section-box {
-    padding: 1.25rem 1.5rem;
-    border-left: 3px solid var(--forest-primary);
-    background-color: var(--bg-card);
-    border-top: 1px solid var(--border-subtle);
-    border-right: 1px solid var(--border-subtle);
-    border-bottom: 1px solid var(--border-subtle);
-    border-radius: 0.75rem;
-}
-
-.spotify-icon-tile {
-    width: 44px;
-    height: 44px;
-    background-color: var(--accent-soft-bg);
-    color: var(--forest-accent);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* Tombol Utama & Banner Download */
-.btn-spotify-primary {
-    background-color: var(--accent-orange);
-    border-color: var(--accent-orange);
-    color: #1b1404;
-}
-
-.btn-spotify-primary:hover {
-    background-color: #fbbf24;
-    border-color: #fbbf24;
-    color: #1b1404;
-}
-
-.spotify-download-banner {
-    background-color: var(--forest-primary);
-    border: 1px solid var(--border-subtle);
-}
-
-/* Gaya Halaman Panduan */
-.bg-forest-pill {
-    background-color: var(--accent-soft-bg);
-    color: var(--forest-accent);
-    font-size: 0.7rem;
-}
-
-.spotify-step-list li {
-    line-height: 1.6;
-}
-
-.guide-switcher {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-}
-
-.guide-tab {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 0.5rem 1.15rem;
-    color: var(--text-secondary);
-    border: none;
-    font-size: 0.88rem;
-    white-space: nowrap;
-}
-
-.guide-tab:hover {
-    color: var(--text-primary);
-}
-
-.guide-tab.active {
-    background-color: var(--accent-orange) !important;
-    color: #1b1404 !important;
-}
-
-.guide-step-number {
-    width: 32px;
-    height: 32px;
-    background-color: var(--accent-soft-bg);
-    color: var(--forest-accent);
-    font-weight: 800;
-    font-size: 0.85rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* FAQ Accordion Polos */
-.plain-faq-accordion .accordion-item {
-    background-color: transparent;
-    border-color: var(--border-subtle);
-}
-
-.plain-faq-accordion .accordion-button {
-    background-color: transparent;
-    color: var(--text-primary);
-    padding-left: 0;
-    padding-right: 0;
-    box-shadow: none;
-}
-
-.plain-faq-accordion .accordion-button:not(.collapsed) {
-    color: var(--forest-accent);
-}
-
-.plain-faq-accordion .accordion-body {
-    padding-left: 0;
-    padding-right: 0;
-    padding-top: 0;
-}
-
-/* Layar Mobile (< 576px) */
 @media (max-width: 575.98px) {
     .spotify-mobile-shell {
         border-radius: 0;
@@ -463,33 +217,587 @@ section,
         border-right: none;
         border-top: none;
     }
+}
 
-    .hero-main-desc {
-        font-size: 0.9rem;
-    }
+.spotify-hero-solid {
+    background: var(--hero-bg);
+    border-bottom: 3px solid var(--amber-gold);
+}
 
-    .app-screenshot-frame {
-        max-width: 215px;
-    }
+.hero-logo-frame {
+    border: 1px solid rgba(221, 236, 233, 0.25);
+}
 
-    .screenshot-scroll-item {
-        width: 205px;
-    }
+.hero-main-title {
+    font-size: clamp(1.85rem, 4vw, 2.75rem);
+    letter-spacing: -0.03em;
+}
 
-    .guide-switcher {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        width: 100%;
-    }
+.hero-main-desc {
+    font-size: clamp(0.95rem, 1.6vw, 1.08rem);
+    line-height: 1.6;
+}
 
-    .guide-tab {
-        width: 100%;
-        padding: 0.48rem 0.4rem;
-        font-size: 0.76rem;
-        gap: 4px;
-    }
+.text-white-75 {
+    color: rgba(250, 248, 244, 0.86) !important;
+}
 
-    .guide-tab i {
-        font-size: 0.85rem;
-    }
+.btn-spotify-primary {
+    background-color: #FAF8F4;
+    border: 1px solid #DDECE9;
+    color: #0F5C56;
+    transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-spotify-primary:hover,
+.btn-spotify-primary:focus {
+    background-color: #F59E0B;
+    border-color: #F59E0B;
+    color: #0B3A36;
+    transform: translateY(-1px);
+}
+
+[data-bs-theme="light"] .px-3 .btn-spotify-primary,
+[data-bs-theme="light"] .modal-footer .btn-spotify-primary {
+    background-color: #0F5C56;
+    border-color: #0F5C56;
+    color: #FAF8F4;
+}
+
+[data-bs-theme="light"] .px-3 .btn-spotify-primary:hover,
+[data-bs-theme="light"] .modal-footer .btn-spotify-primary:hover {
+    background-color: #176A63;
+    border-color: #176A63;
+    color: #FFFFFF;
+}
+
+.spotify-heading {
+    color: var(--text-heading);
+}
+
+.spotify-muted-text {
+    color: var(--text-muted);
+}
+
+.spotify-accent-link {
+    color: var(--accent-link);
+}
+
+.spotify-info-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.spotify-info-card:hover {
+    background-color: var(--bg-card-hover);
+    border-color: rgba(79, 179, 170, 0.35);
+    transform: translateY(-2px);
+}
+
+.plain-section-box {
+    background-color: var(--bg-plain);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 1.15rem 1.35rem;
+}
+
+.spotify-icon-tile {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--icon-tile-bg);
+    color: var(--icon-tile-color);
+}
+
+.bg-forest-pill {
+    background-color: var(--pill-bg);
+    color: var(--pill-text);
+    font-weight: 600;
+    font-size: 0.72rem;
+}
+
+.spotify-download-banner {
+    background: var(--download-bg);
+    border: 1px solid rgba(221, 236, 233, 0.22);
+    border-left: 5px solid var(--amber-gold);
+}
+
+.spotify-modal {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-heading);
+}
+
+.spotify-accordion .accordion-item {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+}
+
+.spotify-accordion .accordion-button {
+    background-color: var(--bg-card);
+    color: var(--text-heading);
+    box-shadow: none;
+}
+
+.spotify-accordion .accordion-button:not(.collapsed) {
+    background-color: var(--bg-card-hover);
+    color: var(--accent-link);
+}
+
+.spotify-accordion .accordion-body {
+    background-color: var(--bg-plain);
+    border-top: 1px solid var(--border-subtle);
+}
+
+/* =========================================================
+   SIMULATOR ANTARMUKA ASLI APLIKASI PRAKTIKU (ANDROID)
+   ========================================================= */
+.sim-stage-wrapper {
+    background-color: var(--bg-plain);
+    border: 1px solid var(--border-subtle);
+}
+
+.sim-role-btn,
+.sim-device-btn {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    font-weight: 600;
+    padding: 0.42rem 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.sim-role-btn:hover,
+.sim-device-btn:hover {
+    color: var(--text-heading);
+    background-color: var(--bg-card-hover);
+}
+
+.sim-role-btn.active,
+.sim-device-btn.active {
+    background-color: #0F5C56;
+    border-color: #0F5C56;
+    color: #FAF8F4;
+}
+
+.sim-nav-next-btn {
+    background-color: #0F5C56;
+    border-color: #0F5C56;
+    color: #FAF8F4;
+}
+
+.sim-nav-next-btn:hover {
+    background-color: #176A63;
+    border-color: #176A63;
+    color: #FFFFFF;
+}
+
+.sim-step-card {
+    text-align: left;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 0.85rem 1rem;
+    color: var(--text-heading);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sim-step-card:hover {
+    background-color: var(--bg-card-hover);
+}
+
+.sim-step-card.is-active {
+    background-color: var(--bg-card-hover);
+    border-color: #0F5C56;
+    border-left: 4px solid #F59E0B;
+}
+
+.sim-step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: var(--pill-bg);
+    color: var(--pill-text);
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.sim-step-card.is-active .sim-step-num {
+    background-color: #F59E0B;
+    color: #0B3A36;
+}
+
+/* Frame Perangkat Tablet / HP */
+.sim-device-frame {
+    background: #141C1B;
+    border: 3px solid #2A3D3A;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
+    transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.35s ease;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.sim-device-frame.is-tablet {
+    max-width: 100%;
+    border-radius: 26px;
+}
+
+.sim-device-frame.is-phone {
+    max-width: 350px;
+    border-radius: 34px;
+}
+
+.sim-device-notch {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 0 6px;
+    background: #141C1B;
+}
+
+.sim-camera-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #283A37;
+}
+
+.sim-speaker-bar {
+    width: 44px;
+    height: 4px;
+    border-radius: 4px;
+    background: #283A37;
+}
+
+.sim-home-indicator {
+    width: 96px;
+    height: 4px;
+    border-radius: 4px;
+    background: #364E4A;
+    margin: 7px auto;
+}
+
+/* Kanvas Layar Aplikasi Asli (#FAF8F4) */
+.sim-app-canvas {
+    background-color: #FAF8F4;
+    color: #1A2422;
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    font-size: 0.82rem;
+}
+
+.pk-appbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.72rem 0.95rem;
+    background-color: #FAF8F4;
+    border-bottom: 1px solid #D9DFDC;
+    color: #1A2422;
+}
+
+.pk-appbar-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #1A2422;
+}
+
+.pk-class-header {
+    padding: 0.7rem 0.95rem;
+    background-color: #FAF8F4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.pk-btn-copy {
+    border: 1px solid #C6D1CD;
+    background: #FFFFFF;
+    color: #0F5C56;
+    font-weight: 600;
+    font-size: 0.75rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.pk-banner-mint {
+    background-color: #DDF0EA;
+    color: #0F5C56;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.73rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pk-banner-amber {
+    background-color: #FEF3C7;
+    color: #78350F;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.73rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pk-tabs {
+    display: flex;
+    justify-content: space-around;
+    border-bottom: 1px solid #D9DFDC;
+    background-color: #FAF8F4;
+    padding: 0 0.5rem;
+}
+
+.pk-tab {
+    padding: 0.55rem 0.45rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #6B7875;
+    border-bottom: 2.5px solid transparent;
+}
+
+.pk-tab.active {
+    color: #0F5C56;
+    border-bottom-color: #0F5C56;
+}
+
+.pk-section-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #0F5C56;
+    text-transform: uppercase;
+    padding: 0.55rem 0.95rem 0.35rem;
+    border-bottom: 1px solid #E3E7E5;
+}
+
+.pk-list-row {
+    padding: 0.75rem 0.95rem;
+    border-bottom: 1px solid #E3E7E5;
+    background-color: #FAF8F4;
+}
+
+.pk-badge-mhs {
+    background-color: #EFECE6;
+    color: #5E6664;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 0.22rem 0.55rem;
+    border-radius: 6px;
+}
+
+.pk-badge-asisten {
+    background-color: #FEF3C7;
+    color: #92400E;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 0.22rem 0.55rem;
+    border-radius: 6px;
+}
+
+.pk-btn-teal {
+    background-color: #0F5C56;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.76rem;
+    padding: 0.48rem 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.pk-btn-outline {
+    background-color: #FFFFFF;
+    color: #0F5C56;
+    border: 1px solid #C6D1CD;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.76rem;
+    padding: 0.45rem 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.pk-btn-amber-outline {
+    background-color: #FFFFFF;
+    color: #B45309;
+    border: 1px solid #F59E0B;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.76rem;
+    padding: 0.45rem 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.pk-outlined-field {
+    position: relative;
+    border: 1px solid #BFC7C4;
+    border-radius: 8px;
+    padding: 0.55rem 0.75rem 0.45rem;
+    background: #FAF8F4;
+    margin-bottom: 0.65rem;
+}
+
+.pk-outlined-field.is-focused {
+    border: 2px solid #0F5C56;
+}
+
+.pk-field-label {
+    position: absolute;
+    top: -0.52rem;
+    left: 0.6rem;
+    background: #FAF8F4;
+    padding: 0 0.3rem;
+    font-size: 0.66rem;
+    color: #5C6865;
+    font-weight: 600;
+}
+
+.pk-outlined-field.is-focused .pk-field-label {
+    color: #0F5C56;
+}
+
+.pk-dark-code-card {
+    background-color: #162122;
+    color: #FFFFFF;
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+}
+
+.pk-dark-code-digits {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: 0.32em;
+    margin: 0.25rem 0;
+}
+
+.pk-code-input-preview {
+    letter-spacing: 0.2em;
+}
+
+.pk-chip {
+    border: 1px solid #C6D1CD;
+    background: #FFFFFF;
+    color: #374340;
+    border-radius: 8px;
+    padding: 0.24rem 0.55rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pk-chip.active {
+    background: #DDF0EA;
+    border-color: #0F5C56;
+    color: #0F5C56;
+}
+
+.pk-rekap-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.72rem;
+}
+
+.pk-rekap-table th {
+    background: #ECEAE4;
+    color: #2B3634;
+    font-weight: 600;
+    padding: 0.45rem 0.4rem;
+    text-align: center;
+    border-bottom: 1px solid #D9DFDC;
+}
+
+.pk-rekap-table th:first-child,
+.pk-rekap-table td:first-child {
+    text-align: left;
+    padding-left: 0.75rem;
+}
+
+.pk-rekap-table td {
+    padding: 0.55rem 0.4rem;
+    text-align: center;
+    border-bottom: 1px solid #E3E7E5;
+    background: #FFFFFF;
+}
+
+.pk-bottom-bar {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0.45rem 0.5rem;
+    background: #FAF8F4;
+    border-top: 1px solid #D9DFDC;
+}
+
+.pk-bottom-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.68rem;
+    color: #5C6865;
+    gap: 2px;
+}
+
+.pk-bottom-tab.active {
+    color: #0F5C56;
+    font-weight: 700;
+}
+
+.pk-bottom-pill {
+    background: #DDF0EA;
+    color: #0F5C56;
+    padding: 0.15rem 0.85rem;
+    border-radius: 999px;
+}
+
+.pk-fab {
+    position: absolute;
+    right: 0.9rem;
+    bottom: 3.6rem;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: #0F5C56;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    box-shadow: 0 4px 12px rgba(15, 92, 86, 0.35);
+}
+
+.pk-snackbar {
+    margin: auto 0.9rem 0.75rem;
+    background: #162122;
+    color: #FAF8F4;
+    padding: 0.6rem 0.85rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
 }
