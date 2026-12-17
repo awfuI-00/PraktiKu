@@ -1,9 +1,10 @@
 :root {
     --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Newsreader', Georgia, serif;
     --teal-deep: #0F5C56;
     --teal-mid: #176A63;
     --teal-light: #2A8A82;
-    --teal-soft: #4FB3AA;
+    --teal-soft: #5CC4BA;
     --paper-cream: #FAF8F4;
     --paper-edge: #DDECE9;
     --amber-gold: #F59E0B;
@@ -11,44 +12,54 @@
 
 [data-bs-theme="dark"] {
     --bg-outer: #081211;
-    --bg-panel: rgba(14, 28, 26, 0.84);
-    --bg-card: rgba(19, 37, 35, 0.82);
-    --bg-card-hover: rgba(25, 49, 46, 0.92);
-    --bg-plain: rgba(17, 33, 31, 0.78);
-    --bg-topbar: rgba(8, 18, 17, 0.78);
+    --bg-panel: rgba(13, 25, 24, 0.94);
+    --bg-card: #132422;
+    --bg-card-hover: #192F2C;
+    --bg-plain: #10201E;
+    --bg-topbar: rgba(8, 18, 17, 0.88);
+    --bg-inset: #0C1817;
     --border-subtle: rgba(221, 236, 233, 0.14);
-    --border-glow: rgba(79, 179, 170, 0.38);
+    --border-strong: rgba(221, 236, 233, 0.24);
+    --border-glow: rgba(92, 196, 186, 0.45);
     --text-heading: #FAF8F4;
-    --text-muted: #A7BEBA;
-    --accent-link: #4FB3AA;
-    --pill-bg: rgba(15, 92, 86, 0.48);
-    --pill-text: #8AD6CE;
-    --icon-tile-bg: rgba(15, 92, 86, 0.55);
-    --icon-tile-color: #8AD6CE;
-    --hero-bg: linear-gradient(145deg, rgba(11, 71, 66, 0.92) 0%, rgba(15, 92, 86, 0.90) 52%, rgba(23, 106, 99, 0.92) 100%);
-    --download-bg: linear-gradient(135deg, rgba(15, 92, 86, 0.94) 0%, rgba(23, 106, 99, 0.94) 100%);
-    --panel-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --text-body: #DFEAE8;
+    --text-muted: #B6CBC7;
+    --accent-link: #66D1C7;
+    --pill-bg: rgba(15, 92, 86, 0.56);
+    --pill-text: #9AE2DA;
+    --icon-tile-bg: rgba(15, 92, 86, 0.62);
+    --icon-tile-color: #9AE2DA;
+    --hero-bg: linear-gradient(148deg, #0A3F3B 0%, #0F5C56 54%, #15665F 100%);
+    --download-bg: linear-gradient(135deg, #0D4B46 0%, #15665F 100%);
+    --panel-shadow: 0 24px 60px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --shot-frame-bg: #0A1514;
+    --shot-frame-border: rgba(221, 236, 233, 0.22);
 }
 
 [data-bs-theme="light"] {
-    --bg-outer: #EBF1F0;
-    --bg-panel: rgba(250, 248, 244, 0.86);
-    --bg-card: rgba(255, 255, 255, 0.88);
-    --bg-card-hover: rgba(239, 246, 245, 0.96);
-    --bg-plain: rgba(242, 247, 246, 0.82);
-    --bg-topbar: rgba(250, 248, 244, 0.82);
-    --border-subtle: rgba(15, 92, 86, 0.14);
-    --border-glow: rgba(15, 92, 86, 0.30);
+    --bg-outer: #E5ECEA;
+    --bg-panel: rgba(250, 248, 244, 0.96);
+    --bg-card: #FFFFFF;
+    --bg-card-hover: #F3F8F7;
+    --bg-plain: #F2F6F5;
+    --bg-topbar: rgba(250, 248, 244, 0.92);
+    --bg-inset: #EAF1EF;
+    --border-subtle: rgba(15, 92, 86, 0.15);
+    --border-strong: rgba(15, 92, 86, 0.26);
+    --border-glow: rgba(15, 92, 86, 0.38);
     --text-heading: #0D3834;
-    --text-muted: #4A6663;
+    --text-body: #1E3E3B;
+    --text-muted: #3A5754;
     --accent-link: #0F5C56;
-    --pill-bg: rgba(15, 92, 86, 0.11);
-    --pill-text: #0F5C56;
-    --icon-tile-bg: rgba(15, 92, 86, 0.12);
+    --pill-bg: rgba(15, 92, 86, 0.12);
+    --pill-text: #0C4B46;
+    --icon-tile-bg: rgba(15, 92, 86, 0.11);
     --icon-tile-color: #0F5C56;
-    --hero-bg: linear-gradient(145deg, rgba(15, 92, 86, 0.94) 0%, rgba(23, 106, 99, 0.92) 58%, rgba(11, 71, 66, 0.94) 100%);
-    --download-bg: linear-gradient(135deg, rgba(15, 92, 86, 0.95) 0%, rgba(23, 106, 99, 0.95) 100%);
-    --panel-shadow: 0 20px 50px rgba(13, 56, 52, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    --hero-bg: linear-gradient(148deg, #0D4B46 0%, #0F5C56 58%, #166B64 100%);
+    --download-bg: linear-gradient(135deg, #0F5C56 0%, #166B64 100%);
+    --panel-shadow: 0 20px 50px rgba(13, 56, 52, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    --shot-frame-bg: #FAF8F4;
+    --shot-frame-border: rgba(15, 92, 86, 0.22);
 }
 
 html {
@@ -59,24 +70,25 @@ body.spotify-body {
     font-family: var(--font-main);
     background-color: var(--bg-outer);
     background-image:
-        radial-gradient(circle at top left, rgba(15, 92, 86, 0.35), transparent 55%),
-        radial-gradient(circle at bottom right, rgba(245, 158, 11, 0.12), transparent 45%),
-        linear-gradient(180deg, rgba(8, 18, 17, 0.68) 0%, rgba(8, 18, 17, 0.56) 50%, rgba(8, 18, 17, 0.76) 100%),
+        radial-gradient(circle at top left, rgba(15, 92, 86, 0.32), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(245, 158, 11, 0.10), transparent 45%),
+        linear-gradient(180deg, rgba(8, 18, 17, 0.72) 0%, rgba(8, 18, 17, 0.62) 50%, rgba(8, 18, 17, 0.80) 100%),
         url('SourceImage/ic_gambar_buku.png');
     background-size: cover;
     background-position: center bottom;
     background-repeat: no-repeat;
     background-attachment: fixed;
-    color: var(--text-heading);
+    color: var(--text-body);
     min-height: 100vh;
     overflow-x: hidden;
+    line-height: 1.6;
     transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 [data-bs-theme="light"] body.spotify-body {
     background-image:
-        radial-gradient(circle at top left, rgba(79, 179, 170, 0.18), transparent 55%),
-        linear-gradient(180deg, rgba(235, 241, 240, 0.76) 0%, rgba(235, 241, 240, 0.66) 50%, rgba(235, 241, 240, 0.80) 100%),
+        radial-gradient(circle at top left, rgba(79, 179, 170, 0.16), transparent 55%),
+        linear-gradient(180deg, rgba(229, 236, 234, 0.82) 0%, rgba(229, 236, 234, 0.74) 50%, rgba(229, 236, 234, 0.86) 100%),
         url('SourceImage/ic_gambar_buku.png');
 }
 
@@ -84,6 +96,42 @@ body.spotify-body {
     font-weight: 800;
 }
 
+.academic-serif {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+}
+
+.section-heading {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+    letter-spacing: -0.02em;
+    color: var(--text-heading);
+    line-height: 1.22;
+}
+
+.section-lead {
+    color: var(--text-muted);
+    font-size: 0.94rem;
+    max-width: 66ch;
+    line-height: 1.6;
+}
+
+.section-divider {
+    height: 1px;
+    background-color: var(--border-subtle);
+    margin: 2.5rem 0;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--amber-gold);
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   TOPBAR & NAVIGATION DRAWER
+   ========================================================= */
 .spotify-topbar {
     position: sticky;
     top: 0;
@@ -100,8 +148,8 @@ body.spotify-body {
 }
 
 .spotify-hamburger-btn {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     border: 1px solid var(--border-subtle);
     border-radius: 10px;
     background: transparent;
@@ -112,7 +160,7 @@ body.spotify-body {
     gap: 5px;
     cursor: pointer;
     padding: 0;
-    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .spotify-hamburger-btn:hover {
@@ -144,7 +192,7 @@ body.spotify-body {
     position: fixed;
     inset: 0;
     z-index: 1045;
-    background: rgba(5, 14, 13, 0.62);
+    background: rgba(5, 14, 13, 0.65);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     opacity: 0;
@@ -163,7 +211,7 @@ body.spotify-body {
     right: 0;
     bottom: 0;
     z-index: 1050;
-    width: min(310px, 84vw);
+    width: min(320px, 86vw);
     background-color: var(--bg-panel);
     backdrop-filter: blur(22px);
     -webkit-backdrop-filter: blur(22px);
@@ -178,12 +226,12 @@ body.spotify-body {
 
 .spotify-drawer-link {
     padding: 0.72rem 0.85rem;
-    border-radius: 12px;
+    border-radius: 10px;
     color: var(--text-heading);
     text-decoration: none;
     font-weight: 600;
-    font-size: 0.95rem;
-    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    font-size: 0.94rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .spotify-drawer-link:hover,
@@ -228,15 +276,18 @@ body.spotify-body {
 .spotify-theme-badge {
     background-color: var(--pill-bg);
     color: var(--pill-text);
-    font-size: 0.72rem;
+    font-size: 0.74rem;
 }
 
+/* =========================================================
+   MAIN SHELL & HERO
+   ========================================================= */
 .spotify-panel {
     background-color: var(--bg-panel);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--border-subtle);
-    border-radius: 22px;
+    border-radius: 20px;
     box-shadow: var(--panel-shadow);
 }
 
@@ -256,24 +307,112 @@ body.spotify-body {
     position: relative;
 }
 
-.hero-logo-frame {
-    border: 1px solid rgba(221, 236, 233, 0.28);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+.hero-context-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.34rem 0.85rem;
+    border-radius: 999px;
+    background-color: rgba(8, 18, 17, 0.34);
+    border: 1px solid rgba(250, 248, 244, 0.24);
+    color: #FAF8F4;
+    font-size: 0.78rem;
+    font-weight: 600;
 }
 
 .hero-main-title {
-    font-size: clamp(1.85rem, 4vw, 2.75rem);
-    letter-spacing: -0.03em;
-    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.18);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2rem, 4.2vw, 3.05rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.16);
 }
 
 .hero-main-desc {
-    font-size: clamp(0.95rem, 1.6vw, 1.08rem);
-    line-height: 1.6;
+    font-size: clamp(0.96rem, 1.55vw, 1.08rem);
+    line-height: 1.62;
+    max-width: 58ch;
 }
 
 .text-white-75 {
-    color: rgba(250, 248, 244, 0.88) !important;
+    color: rgba(250, 248, 244, 0.90) !important;
+}
+
+@keyframes heroReveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-reveal {
+    animation: heroReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-reveal-delayed {
+    animation: heroReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.hero-preview-cluster {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0.9rem;
+}
+
+.hero-phone-shot {
+    width: 158px;
+    background-color: #0D1B1A;
+    border: 2px solid rgba(221, 236, 233, 0.32);
+    border-radius: 20px;
+    padding: 5px;
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.34);
+    overflow: hidden;
+    cursor: zoom-in;
+    text-align: center;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.hero-phone-shot:hover,
+.hero-phone-shot:focus-visible {
+    transform: translateY(-6px) scale(1.02);
+    border-color: rgba(245, 158, 11, 0.85);
+    box-shadow: 0 24px 44px rgba(0, 0, 0, 0.44);
+}
+
+.hero-phone-shot.is-primary {
+    width: 174px;
+    border-color: rgba(245, 158, 11, 0.65);
+}
+
+.hero-phone-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+}
+
+.hero-phone-caption {
+    display: block;
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: rgba(250, 248, 244, 0.88);
+    padding: 0.38rem 0.25rem 0.15rem;
+}
+
+@media (max-width: 991.98px) {
+    .hero-phone-shot {
+        width: 138px;
+    }
+    .hero-phone-shot.is-primary {
+        width: 150px;
+    }
 }
 
 .btn-spotify-primary {
@@ -289,8 +428,8 @@ body.spotify-body {
     background-color: #F59E0B;
     border-color: #F59E0B;
     color: #0B3A36;
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(245, 158, 11, 0.28);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(245, 158, 11, 0.28);
 }
 
 [data-bs-theme="light"] .px-3 .btn-spotify-primary,
@@ -307,6 +446,9 @@ body.spotify-body {
     color: #FFFFFF;
 }
 
+/* =========================================================
+   TYPOGRAPHY & SURFACE UTILITIES
+   ========================================================= */
 .spotify-heading {
     color: var(--text-heading);
 }
@@ -321,31 +463,25 @@ body.spotify-body {
 
 .spotify-info-card {
     background-color: var(--bg-card);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
     border: 1px solid var(--border-subtle);
-    transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .spotify-info-card:hover {
     background-color: var(--bg-card-hover);
     border-color: var(--border-glow);
-    transform: translateY(-3px);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
 }
 
 .plain-section-box {
     background-color: var(--bg-plain);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
     border: 1px solid var(--border-subtle);
     border-radius: 16px;
-    padding: 1.15rem 1.35rem;
+    padding: 1.25rem 1.45rem;
 }
 
 .spotify-icon-tile {
-    width: 42px;
-    height: 42px;
+    width: 40px;
+    height: 40px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -358,9 +494,204 @@ body.spotify-body {
     background-color: var(--pill-bg);
     color: var(--pill-text);
     font-weight: 600;
-    font-size: 0.72rem;
+    font-size: 0.74rem;
 }
 
+/* =========================================================
+   FITUR UTAMA (LEDGER GRID)
+   ========================================================= */
+.feature-ledger-item {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--teal-deep);
+    border-radius: 12px;
+    padding: 1.15rem 1.2rem;
+    height: 100%;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+[data-bs-theme="dark"] .feature-ledger-item {
+    border-left-color: var(--teal-soft);
+}
+
+.feature-ledger-item:hover {
+    background-color: var(--bg-card-hover);
+    border-color: var(--border-glow);
+}
+
+/* =========================================================
+   ALUR SINGKAT PER PERAN (DOSEN, ASISTEN, MAHASISWA)
+   ========================================================= */
+.role-flow-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-top: 3px solid var(--teal-deep);
+    border-radius: 14px;
+    padding: 1.25rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.role-flow-card.is-asisten {
+    border-top-color: var(--amber-gold);
+}
+
+.role-flow-card.is-mahasiswa {
+    border-top-color: var(--teal-light);
+}
+
+.role-step-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.role-step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--text-body);
+}
+
+.role-step-badge {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: var(--pill-bg);
+    color: var(--pill-text);
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+}
+
+/* =========================================================
+   GALERI SCREENSHOT APLIKASI ASLI
+   ========================================================= */
+.gallery-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.gallery-filter-btn {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.84rem;
+    padding: 0.48rem 1rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.gallery-filter-btn:hover {
+    background-color: var(--bg-card-hover);
+    border-color: var(--border-glow);
+    color: var(--text-heading);
+}
+
+.gallery-filter-btn.active {
+    background-color: #0F5C56;
+    border-color: #0F5C56;
+    color: #FAF8F4;
+}
+
+.gallery-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 0.9rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.gallery-card:hover {
+    border-color: var(--border-glow);
+    background-color: var(--bg-card-hover);
+}
+
+.gallery-shot-btn {
+    border: 1px solid var(--shot-frame-border);
+    background-color: var(--shot-frame-bg);
+    border-radius: 12px;
+    padding: 0.45rem;
+    cursor: zoom-in;
+    position: relative;
+    overflow: hidden;
+    display: block;
+    width: 100%;
+    margin-bottom: 0.85rem;
+}
+
+.gallery-shot-btn img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4.4;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 8px;
+}
+
+.gallery-zoom-hint {
+    position: absolute;
+    right: 0.7rem;
+    bottom: 0.7rem;
+    background-color: rgba(8, 18, 17, 0.78);
+    color: #FAF8F4;
+    border-radius: 999px;
+    padding: 0.24rem 0.58rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.shot-role-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.18rem 0.58rem;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background-color: var(--pill-bg);
+    color: var(--pill-text);
+}
+
+.shot-role-tag.is-asisten {
+    background-color: rgba(245, 158, 11, 0.18);
+    color: #FCD34D;
+}
+
+[data-bs-theme="light"] .shot-role-tag.is-asisten {
+    background-color: #FEF3C7;
+    color: #92400E;
+}
+
+.lightbox-shot-img {
+    max-height: 74vh;
+    width: auto;
+    max-width: 100%;
+    border-radius: 12px;
+    border: 1px solid var(--border-strong);
+}
+
+/* =========================================================
+   UNDUH, SYARAT & CARA INSTAL APK
+   ========================================================= */
 .spotify-download-banner {
     background: var(--download-bg);
     border: 1px solid rgba(221, 236, 233, 0.22);
@@ -368,12 +699,113 @@ body.spotify-body {
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
 }
 
+.install-box {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 1.25rem;
+    height: 100%;
+}
+
+.install-spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+.install-spec-table tr + tr td,
+.install-spec-table tr + tr th {
+    border-top: 1px solid var(--border-subtle);
+}
+
+.install-spec-table th {
+    padding: 0.62rem 0.5rem 0.62rem 0;
+    color: var(--text-muted);
+    font-weight: 600;
+    width: 44%;
+    vertical-align: top;
+}
+
+.install-spec-table td {
+    padding: 0.62rem 0;
+    color: var(--text-heading);
+    font-weight: 700;
+    vertical-align: top;
+}
+
+/* =========================================================
+   TIM PENGEMBANG
+   ========================================================= */
+.team-member-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 1.1rem 1.15rem;
+    height: 100%;
+}
+
+.team-role-pill {
+    display: inline-block;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    background-color: var(--pill-bg);
+    color: var(--pill-text);
+}
+
+/* =========================================================
+   PANDUAN PER PERAN (PANDUAN.HTML - SCREENSHOT ASLI)
+   ========================================================= */
+.role-guide-tab {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    font-weight: 600;
+    padding: 0.48rem 1.05rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.role-guide-tab:hover {
+    background-color: var(--bg-card-hover);
+    border-color: var(--border-glow);
+    color: var(--text-heading);
+}
+
+.role-guide-tab.active {
+    background-color: #0F5C56;
+    border-color: #0F5C56;
+    color: #FAF8F4;
+}
+
+.role-guide-panel {
+    background-color: var(--bg-plain);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 1.35rem;
+}
+
+.role-guide-step-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 1rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================================================
+   MODALS & ACCORDION
+   ========================================================= */
 .spotify-modal {
     background-color: var(--bg-panel);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    border: 1px solid var(--border-subtle);
-    color: var(--text-heading);
+    border: 1px solid var(--border-strong);
+    color: var(--text-body);
 }
 
 .spotify-accordion .accordion-item {
@@ -395,456 +827,16 @@ body.spotify-body {
 .spotify-accordion .accordion-body {
     background-color: var(--bg-plain);
     border-top: 1px solid var(--border-subtle);
+    color: var(--text-body);
 }
 
-/* =========================================================
-   SIMULATOR ANTARMUKA ASLI APLIKASI PRAKTIKU (ANDROID)
-   ========================================================= */
-.sim-stage-wrapper {
-    background-color: var(--bg-plain);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--border-subtle);
-}
-
-.sim-role-btn,
-.sim-device-btn {
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    color: var(--text-muted);
-    font-weight: 600;
-    padding: 0.42rem 0.9rem;
-    transition: all 0.2s ease;
-}
-
-.sim-role-btn:hover,
-.sim-device-btn:hover {
-    color: var(--text-heading);
-    background-color: var(--bg-card-hover);
-    border-color: var(--border-glow);
-}
-
-.sim-role-btn.active,
-.sim-device-btn.active {
-    background-color: #0F5C56;
-    border-color: #0F5C56;
-    color: #FAF8F4;
-}
-
-.sim-nav-next-btn {
-    background-color: #0F5C56;
-    border-color: #0F5C56;
-    color: #FAF8F4;
-}
-
-.sim-nav-next-btn:hover {
-    background-color: #176A63;
-    border-color: #176A63;
-    color: #FFFFFF;
-}
-
-.sim-step-card {
-    text-align: left;
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: 14px;
-    padding: 0.85rem 1rem;
-    color: var(--text-heading);
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.sim-step-card:hover {
-    background-color: var(--bg-card-hover);
-    border-color: var(--border-glow);
-}
-
-.sim-step-card.is-active {
-    background-color: var(--bg-card-hover);
-    border-color: #0F5C56;
-    border-left: 4px solid #F59E0B;
-}
-
-.sim-step-num {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background-color: var(--pill-bg);
-    color: var(--pill-text);
-    font-size: 0.75rem;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
-.sim-step-card.is-active .sim-step-num {
-    background-color: #F59E0B;
-    color: #0B3A36;
-}
-
-.sim-device-frame {
-    background: #141C1B;
-    border: 3px solid #2A3D3A;
-    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42);
-    transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.35s ease;
-    margin: 0 auto;
-    overflow: hidden;
-}
-
-.sim-device-frame.is-tablet {
-    max-width: 100%;
-    border-radius: 26px;
-}
-
-.sim-device-frame.is-phone {
-    max-width: 350px;
-    border-radius: 34px;
-}
-
-.sim-device-notch {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 8px 0 6px;
-    background: #141C1B;
-}
-
-.sim-camera-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #283A37;
-}
-
-.sim-speaker-bar {
-    width: 44px;
-    height: 4px;
-    border-radius: 4px;
-    background: #283A37;
-}
-
-.sim-home-indicator {
-    width: 96px;
-    height: 4px;
-    border-radius: 4px;
-    background: #364E4A;
-    margin: 7px auto;
-}
-
-.sim-app-canvas {
-    background-color: #FAF8F4;
-    color: #1A2422;
-    min-height: 480px;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    font-size: 0.82rem;
-}
-
-.pk-appbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.72rem 0.95rem;
-    background-color: #FAF8F4;
-    border-bottom: 1px solid #D9DFDC;
-    color: #1A2422;
-}
-
-.pk-appbar-title {
-    font-weight: 700;
-    font-size: 0.95rem;
-    color: #1A2422;
-}
-
-.pk-class-header {
-    padding: 0.7rem 0.95rem;
-    background-color: #FAF8F4;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-}
-
-.pk-btn-copy {
-    border: 1px solid #C6D1CD;
-    background: #FFFFFF;
-    color: #0F5C56;
-    font-weight: 600;
-    font-size: 0.75rem;
-    padding: 0.3rem 0.65rem;
-    border-radius: 8px;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-}
-
-.pk-banner-mint {
-    background-color: #DDF0EA;
-    color: #0F5C56;
-    padding: 0.45rem 0.95rem;
-    font-size: 0.73rem;
-    font-weight: 500;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.pk-banner-amber {
-    background-color: #FEF3C7;
-    color: #78350F;
-    padding: 0.45rem 0.95rem;
-    font-size: 0.73rem;
-    font-weight: 500;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.pk-tabs {
-    display: flex;
-    justify-content: space-around;
-    border-bottom: 1px solid #D9DFDC;
-    background-color: #FAF8F4;
-    padding: 0 0.5rem;
-}
-
-.pk-tab {
-    padding: 0.55rem 0.45rem;
-    font-size: 0.76rem;
-    font-weight: 600;
-    color: #6B7875;
-    border-bottom: 2.5px solid transparent;
-}
-
-.pk-tab.active {
-    color: #0F5C56;
-    border-bottom-color: #0F5C56;
-}
-
-.pk-section-label {
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: #0F5C56;
-    text-transform: uppercase;
-    padding: 0.55rem 0.95rem 0.35rem;
-    border-bottom: 1px solid #E3E7E5;
-}
-
-.pk-list-row {
-    padding: 0.75rem 0.95rem;
-    border-bottom: 1px solid #E3E7E5;
-    background-color: #FAF8F4;
-}
-
-.pk-badge-mhs {
-    background-color: #EFECE6;
-    color: #5E6664;
-    font-size: 0.68rem;
-    font-weight: 600;
-    padding: 0.22rem 0.55rem;
-    border-radius: 6px;
-}
-
-.pk-badge-asisten {
-    background-color: #FEF3C7;
-    color: #92400E;
-    font-size: 0.68rem;
-    font-weight: 600;
-    padding: 0.22rem 0.55rem;
-    border-radius: 6px;
-}
-
-.pk-btn-teal {
-    background-color: #0F5C56;
-    color: #FFFFFF;
-    border: none;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 0.76rem;
-    padding: 0.48rem 0.85rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-}
-
-.pk-btn-outline {
-    background-color: #FFFFFF;
-    color: #0F5C56;
-    border: 1px solid #C6D1CD;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 0.76rem;
-    padding: 0.45rem 0.8rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-}
-
-.pk-btn-amber-outline {
-    background-color: #FFFFFF;
-    color: #B45309;
-    border: 1px solid #F59E0B;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 0.76rem;
-    padding: 0.45rem 0.8rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-}
-
-.pk-outlined-field {
-    position: relative;
-    border: 1px solid #BFC7C4;
-    border-radius: 8px;
-    padding: 0.55rem 0.75rem 0.45rem;
-    background: #FAF8F4;
-    margin-bottom: 0.65rem;
-}
-
-.pk-outlined-field.is-focused {
-    border: 2px solid #0F5C56;
-}
-
-.pk-field-label {
-    position: absolute;
-    top: -0.52rem;
-    left: 0.6rem;
-    background: #FAF8F4;
-    padding: 0 0.3rem;
-    font-size: 0.66rem;
-    color: #5C6865;
-    font-weight: 600;
-}
-
-.pk-outlined-field.is-focused .pk-field-label {
-    color: #0F5C56;
-}
-
-.pk-dark-code-card {
-    background-color: #162122;
-    color: #FFFFFF;
-    border-radius: 10px;
-    padding: 1rem;
-    text-align: center;
-}
-
-.pk-dark-code-digits {
-    font-size: 1.75rem;
-    font-weight: 700;
-    letter-spacing: 0.32em;
-    margin: 0.25rem 0;
-}
-
-.pk-code-input-preview {
-    letter-spacing: 0.2em;
-}
-
-.pk-chip {
-    border: 1px solid #C6D1CD;
-    background: #FFFFFF;
-    color: #374340;
-    border-radius: 8px;
-    padding: 0.24rem 0.55rem;
-    font-size: 0.7rem;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.pk-chip.active {
-    background: #DDF0EA;
-    border-color: #0F5C56;
-    color: #0F5C56;
-}
-
-.pk-rekap-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.72rem;
-}
-
-.pk-rekap-table th {
-    background: #ECEAE4;
-    color: #2B3634;
-    font-weight: 600;
-    padding: 0.45rem 0.4rem;
-    text-align: center;
-    border-bottom: 1px solid #D9DFDC;
-}
-
-.pk-rekap-table th:first-child,
-.pk-rekap-table td:first-child {
-    text-align: left;
-    padding-left: 0.75rem;
-}
-
-.pk-rekap-table td {
-    padding: 0.55rem 0.4rem;
-    text-align: center;
-    border-bottom: 1px solid #E3E7E5;
-    background: #FFFFFF;
-}
-
-.pk-bottom-bar {
-    margin-top: auto;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    padding: 0.45rem 0.5rem;
-    background: #FAF8F4;
-    border-top: 1px solid #D9DFDC;
-}
-
-.pk-bottom-tab {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    font-size: 0.68rem;
-    color: #5C6865;
-    gap: 2px;
-}
-
-.pk-bottom-tab.active {
-    color: #0F5C56;
-    font-weight: 700;
-}
-
-.pk-bottom-pill {
-    background: #DDF0EA;
-    color: #0F5C56;
-    padding: 0.15rem 0.85rem;
-    border-radius: 999px;
-}
-
-.pk-fab {
-    position: absolute;
-    right: 0.9rem;
-    bottom: 3.6rem;
-    width: 38px;
-    height: 38px;
-    border-radius: 11px;
-    background: #0F5C56;
-    color: #FFFFFF;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.15rem;
-    box-shadow: 0 4px 12px rgba(15, 92, 86, 0.35);
-}
-
-.pk-snackbar {
-    margin: auto 0.9rem 0.75rem;
-    background: #162122;
-    color: #FAF8F4;
-    padding: 0.6rem 0.85rem;
-    border-radius: 6px;
-    font-size: 0.75rem;
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
